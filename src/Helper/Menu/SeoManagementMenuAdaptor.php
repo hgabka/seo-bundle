@@ -10,15 +10,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 class SeoManagementMenuAdaptor implements MenuAdaptorInterface
 {
-    /**
-     * @var AuthorizationCheckerInterface
-     */
-    private $authorizationChecker;
-
-    public function __construct(AuthorizationCheckerInterface $authorizationChecker)
-    {
-        $this->authorizationChecker = $authorizationChecker;
-    }
+    public function __construct(private AuthorizationCheckerInterface $authorizationChecker) {}
 
     /**
      * In this method you can add children for a specific parent, but also remove and change the already created children.

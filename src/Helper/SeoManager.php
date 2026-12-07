@@ -18,9 +18,6 @@ use const FILTER_VALIDATE_URL;
 
 class SeoManager
 {
-    /** @var EntityManagerInterface */
-    protected $manager;
-
     /** @var HgabkaUtils */
     protected $hgabkaUtils;
 
@@ -49,9 +46,12 @@ class SeoManager
     /**
      * SeoManager constructor.
      */
-    public function __construct(EntityManagerInterface $manager, HgabkaUtils $utils, string $websiteTitle, string $projectDir)
-    {
-        $this->manager = $manager;
+    public function __construct(
+        protected EntityManagerInterface $manager,
+        HgabkaUtils $utils,
+        string $websiteTitle,
+        string $projectDir,
+    ) {
         $this->hgabkaUtils = $utils;
         $this->websiteTitle = $websiteTitle;
         $this->projectDir = $projectDir;

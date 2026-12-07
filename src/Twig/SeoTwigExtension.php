@@ -15,19 +15,7 @@ use Twig\TwigFunction;
  */
 class SeoTwigExtension extends AbstractExtension
 {
-    /**
-     * @var EntityManager
-     */
-    protected $em;
-
-    /** @var SeoManager */
-    protected $seoManager;
-
-    public function __construct(EntityManager $em, SeoManager $seoManager)
-    {
-        $this->em = $em;
-        $this->seoManager = $seoManager;
-    }
+    public function __construct(protected EntityManager $em, protected SeoManager $seoManager) {}
 
     /**
      * Returns a list of functions to add to the existing list.
@@ -77,7 +65,7 @@ class SeoTwigExtension extends AbstractExtension
                 'seo' => $seo,
                 'entity' => $entity,
                 'currentNode' => $currentNode,
-            ]
+            ],
         );
     }
 
@@ -93,7 +81,7 @@ class SeoTwigExtension extends AbstractExtension
             [
                 'seo' => $seo,
                 'currentNode' => null,
-            ]
+            ],
         );
     }
 

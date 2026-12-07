@@ -9,20 +9,10 @@ use Sonata\AdminBundle\Event\ConfigureMenuEvent;
 
 class AdminMenuListener
 {
-    /** @var SeoAdmin */
-    protected $seoAdmin;
-
-    /** @var RobotsAdmin */
-    protected $robotsAdmin;
-
     /**
      * AdminMenuListener constructor.
      */
-    public function __construct(SeoAdmin $seoAdmin, RobotsAdmin $robotsAdmin)
-    {
-        $this->seoAdmin = $seoAdmin;
-        $this->robotsAdmin = $robotsAdmin;
-    }
+    public function __construct(protected SeoAdmin $seoAdmin, protected RobotsAdmin $robotsAdmin) {}
 
     public function addMenuItems(ConfigureMenuEvent $event): void
     {

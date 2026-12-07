@@ -13,24 +13,10 @@ use Hgabka\UtilsBundle\Helper\CloneHelper;
 class CloneListener
 {
     /**
-     * @var EntityManager
-     */
-    private $em;
-
-    /**
-     * @var CloneHelper
-     */
-    private $cloneHelper;
-
-    /**
      * @param EntityManager $em          The entity manager
      * @param CloneHelper   $cloneHelper The clone helper
      */
-    public function __construct(EntityManager $em, CloneHelper $cloneHelper)
-    {
-        $this->em = $em;
-        $this->cloneHelper = $cloneHelper;
-    }
+    public function __construct(private EntityManager $em, private CloneHelper $cloneHelper) {}
 
     public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {
