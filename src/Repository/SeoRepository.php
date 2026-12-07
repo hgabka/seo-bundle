@@ -9,6 +9,8 @@ use Hgabka\UtilsBundle\Helper\ClassLookup;
 
 /**
  * Repository for Seo.
+ *
+ * @extends ServiceEntityRepository<Seo>
  */
 class SeoRepository extends ServiceEntityRepository
 {
