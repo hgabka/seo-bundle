@@ -16,8 +16,6 @@ class OrderPreparer
      * Ensure every orderItem has a unique SKU.
      * Only one request is made per order/SKU.
      * So the same SKUs on multiple lines need to be grouped.
-     *
-     * @return Order
      */
     public function prepare(Order $order): Order
     {

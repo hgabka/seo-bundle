@@ -113,8 +113,6 @@ class Seo
     }
 
     /**
-     * @param string $url
-     *
      * @return Seo
      */
     public function setOgUrl(?string $url): static
@@ -124,25 +122,17 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getOgUrl(): ?string
     {
         return $this->ogUrl;
     }
 
-    /**
-     * @return string
-     */
     public function getMetaTitle(): ?string
     {
         return $this->metaTitle;
     }
 
     /**
-     * @param string $title
-     *
      * @return string
      */
     public function setMetaTitle(?string $title): static
@@ -152,17 +142,12 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getMetaAuthor(): ?string
     {
         return $this->metaAuthor;
     }
 
     /**
-     * @param string $meta
-     *
      * @return Seo
      */
     public function setMetaAuthor(?string $meta): static
@@ -172,17 +157,12 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getMetaDescription(): ?string
     {
         return $this->metaDescription;
     }
 
     /**
-     * @param string $meta
-     *
      * @return Seo
      */
     public function setMetaDescription(?string $meta): static
@@ -192,17 +172,12 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getMetaRobots(): ?string
     {
         return $this->metaRobots;
     }
 
     /**
-     * @param string $meta
-     *
      * @return Seo
      */
     public function setMetaRobots(?string $meta): static
@@ -212,17 +187,12 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getExtraMetadata(): ?string
     {
         return $this->extraMetadata;
     }
 
     /**
-     * @param string $extraMetadata
-     *
      * @return Seo
      */
     public function setExtraMetadata(?string $extraMetadata): static
@@ -233,8 +203,6 @@ class Seo
     }
 
     /**
-     * @param string $ogDescription
-     *
      * @return Seo
      */
     public function setOgDescription(?string $ogDescription): static
@@ -253,8 +221,6 @@ class Seo
     }
 
     /**
-     * @param Media $ogImage
-     *
      * @return Seo
      */
     public function setOgImage(?Media $ogImage = null): static
@@ -273,8 +239,6 @@ class Seo
     }
 
     /**
-     * @param string $ogTitle
-     *
      * @return Seo
      */
     public function setOgTitle(?string $ogTitle): static
@@ -293,8 +257,6 @@ class Seo
     }
 
     /**
-     * @param string $ogType
-     *
      * @return Seo
      */
     public function setOgType(?string $ogType): static
@@ -366,17 +328,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getTwitterTitle(): ?string
     {
         return $this->twitterTitle;
     }
 
-    /**
-     * @param string $twitterTitle
-     */
     public function setTwitterTitle(?string $twitterTitle): static
     {
         $this->twitterTitle = $twitterTitle;
@@ -384,17 +340,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getTwitterDescription(): ?string
     {
         return $this->twitterDescription;
     }
 
-    /**
-     * @param string $twitterDescription
-     */
     public function setTwitterDescription(?string $twitterDescription): static
     {
         $this->twitterDescription = $twitterDescription;
@@ -402,17 +352,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getTwitterSite(): ?string
     {
         return $this->twitterSite;
     }
 
-    /**
-     * @param string $twitterSite
-     */
     public function setTwitterSite(?string $twitterSite): static
     {
         $this->twitterSite = $twitterSite;
@@ -420,17 +364,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getTwitterCreator(): ?string
     {
         return $this->twitterCreator;
     }
 
-    /**
-     * @param string $twitterCreator
-     */
     public function setTwitterCreator(?string $twitterCreator): static
     {
         $this->twitterCreator = $twitterCreator;
@@ -438,17 +376,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return Media
-     */
     public function getTwitterImage(): ?Media
     {
         return $this->twitterImage;
     }
 
-    /**
-     * @param Media $twitterImage
-     */
     public function setTwitterImage(?Media $twitterImage): static
     {
         $this->twitterImage = $twitterImage;
@@ -458,8 +390,6 @@ class Seo
 
     /**
      * Get refId.
-     *
-     * @return int
      */
     public function getRefId(): ?int
     {
@@ -468,8 +398,6 @@ class Seo
 
     /**
      * Get reference entity name.
-     *
-     * @return string
      */
     public function getRefEntityName(): ?string
     {
@@ -497,9 +425,6 @@ class Seo
         return $em->getRepository($this->getRefEntityName())->find($this->getRefId());
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultAdminType(): string
     {
         return SeoType::class;
@@ -507,10 +432,6 @@ class Seo
 
     /**
      * Set refId.
-     *
-     * @param int $refId
-     *
-     * @return Seo
      */
     protected function setRefId(?int $refId): self
     {
@@ -521,10 +442,6 @@ class Seo
 
     /**
      * Set reference entity name.
-     *
-     * @param string $refEntityName
-     *
-     * @return Seo
      */
     protected function setRefEntityName(?string $refEntityName): self
     {

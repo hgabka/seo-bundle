@@ -16,10 +16,8 @@ use function is_array;
 
 class SeoAdminController extends CRUDController
 {
-    /** @var ManagerRegistry */
     protected ManagerRegistry $doctrine;
 
-    /** @var TranslatorInterface */
     protected TranslatorInterface $translator;
 
     #[Required]

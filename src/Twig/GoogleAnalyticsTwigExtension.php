@@ -54,17 +54,11 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
         $this->accountId = $id;
     }
 
-    /**
-     * @param OrderPreparer $preparer
-     */
     public function setOrderPreparer(?OrderPreparer $preparer): void
     {
         $this->orderPreparer = $preparer;
     }
 
-    /**
-     * @param OrderConverter $converter
-     */
     public function setOrderConverter(?OrderConverter $converter): void
     {
         $this->orderConverter = $converter;
@@ -137,8 +131,6 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * @param array  $arr    the array to check
      * @param string $option the key in the $arr array
-     *
-     * @return bool
      */
     private function isOptionSet(array $arr, string $option): bool
     {
