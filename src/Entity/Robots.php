@@ -19,8 +19,6 @@ class Robots
 
     /**
      * Return string representation of entity.
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -29,8 +27,6 @@ class Robots
 
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): ?int
     {
@@ -51,17 +47,11 @@ class Robots
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getRobotsTxt(): ?string
     {
         return $this->robotsTxt;
     }
 
-    /**
-     * @param string $robotsTxt
-     */
     public function setRobotsTxt(?string $robotsTxt): self
     {
         $this->robotsTxt = $robotsTxt;
@@ -69,9 +59,6 @@ class Robots
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultAdminType(): string
     {
         return RobotsType::class;

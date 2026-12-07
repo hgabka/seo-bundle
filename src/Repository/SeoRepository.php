@@ -22,8 +22,6 @@ class SeoRepository extends ServiceEntityRepository
     /**
      * Find the seo information for the given entity.
      *
-     * @param $entity
-     *
      * @return Seo
      */
     public function findFor($entity): ?object

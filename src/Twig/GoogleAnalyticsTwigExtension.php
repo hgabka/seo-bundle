@@ -49,23 +49,17 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * @param string $id the Google Analytics Account ID
      */
-    public function setAccountID($id): void
+    public function setAccountID(?string $id): void
     {
         $this->accountId = $id;
     }
 
-    /**
-     * @param OrderPreparer $preparer
-     */
-    public function setOrderPreparer($preparer): void
+    public function setOrderPreparer(?OrderPreparer $preparer): void
     {
         $this->orderPreparer = $preparer;
     }
 
-    /**
-     * @param OrderConverter $converter
-     */
-    public function setOrderConverter($converter): void
+    public function setOrderConverter(?OrderConverter $converter): void
     {
         $this->orderConverter = $converter;
     }
@@ -125,7 +119,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      * @param string $option the key in the $arr array
      * @param mixed  $value  the new value if the option wasn't set already
      */
-    private function setOptionIfNotSet(&$arr, $option, $value): void
+    private function setOptionIfNotSet(&$arr, string $option, $value): void
     {
         if ($this->isOptionSet($arr, $option)) {
             $arr[$option] = $value;
@@ -137,10 +131,8 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * @param array  $arr    the array to check
      * @param string $option the key in the $arr array
-     *
-     * @return bool
      */
-    private function isOptionSet($arr, $option): bool
+    private function isOptionSet(array $arr, string $option): bool
     {
         return !isset($arr[$option]) || !empty($arr[$option]);
     }

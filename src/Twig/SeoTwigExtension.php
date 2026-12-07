@@ -66,8 +66,6 @@ class SeoTwigExtension extends AbstractExtension
      * @param object $entity      The entity
      * @param mixed  $currentNode The current node
      * @param string $template    The template
-     *
-     * @return string
      */
     public function renderSeoMetadataFor(Environment $environment, $entity, $currentNode = null, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
@@ -84,11 +82,7 @@ class SeoTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param object $entity      The entity
-     * @param mixed  $currentNode The current node
      * @param string $template    The template
-     *
-     * @return string
      */
     public function renderGeneralSeoMetadata(Environment $environment, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
@@ -103,11 +97,6 @@ class SeoTwigExtension extends AbstractExtension
         );
     }
 
-    /**
-     * @param $src
-     *
-     * @return null|array
-     */
     public function getImageDimensions($src): ?array
     {
         return $this->seoManager->getImageDimensions($src);
@@ -128,8 +117,6 @@ class SeoTwigExtension extends AbstractExtension
     /**
      * The first value that is not null or empty will be returned.
      *
-     * @param AbstractPage $entity the entity for which you want the page title
-     *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
     public function getTitle()
@@ -138,7 +125,6 @@ class SeoTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param AbstractPage $entity
      * @param null|string  $default if given we'll return this text if no SEO title was found
      *
      * @return string

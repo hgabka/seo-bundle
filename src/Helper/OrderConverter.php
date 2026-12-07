@@ -9,8 +9,6 @@ class OrderConverter
 {
     /**
      * Converts an Order object to an Array.
-     *
-     * @return array
      */
     public function convert(Order $order): array
     {
@@ -45,8 +43,6 @@ class OrderConverter
      * Formats a number to a format google an easily comprehend.
      *
      * @param $number number
-     *
-     * @return string
      */
     protected function formatNumber($number): string
     {

@@ -99,8 +99,6 @@ class SeoManager
     /**
      * The first value that is not null or empty will be returned.
      *
-     * @param AbstractPage $entity the entity for which you want the page title
-     *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
     public function getTitle()
@@ -113,12 +111,11 @@ class SeoManager
     }
 
     /**
-     * @param AbstractPage $entity
      * @param null|string  $default if given we'll return this text if no SEO title was found
      *
      * @return string
      */
-    public function getTitleForPageOrDefault(?AbstractPage $entity = null, $default = null)
+    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null)
     {
         if (null === $entity) {
             return $default;
@@ -144,12 +141,9 @@ class SeoManager
      * Validates the $url value as URL (according to » http://www.faqs.org/rfcs/rfc2396), optionally with required components.
      * It will just return the url if it's valid. If it starts with '/', the $host will be prepended.
      *
-     * @param string $url
-     * @param string $host
-     *
      * @return string
      */
-    public function getAbsoluteUrl($url, $host = null)
+    public function getAbsoluteUrl(string $url, ?string $host = null)
     {
         $validUrl = filter_var($url, FILTER_VALIDATE_URL);
         $host = rtrim($host, '/');
@@ -166,11 +160,6 @@ class SeoManager
         return false;
     }
 
-    /**
-     * @param $src
-     *
-     * @return null|array
-     */
     public function getImageDimensions($src): ?array
     {
         // Same-host URLs are always expected to resolve to a local file (they come from asset()).
@@ -245,8 +234,6 @@ class SeoManager
     }
 
     /**
-     * @param AbstractPage $entity
-     *
      * @return null|string
      */
     private function getSeoTitle(?AbstractPage $entity = null)

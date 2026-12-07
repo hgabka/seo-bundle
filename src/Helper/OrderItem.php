@@ -58,8 +58,6 @@ class OrderItem
     }
 
     /**
-     * @param $name
-     *
      * @return $this
      */
     public function setName($name): static
@@ -122,8 +120,6 @@ class OrderItem
     /**
      * REQUIRED!
      *
-     * @param $quantity
-     *
      * @return $this
      */
     public function setQuantity($quantity): static
@@ -152,8 +148,6 @@ class OrderItem
     }
 
     /**
-     * @param $taxes
-     *
      * @return $this
      */
     public function setTaxes($taxes): static
