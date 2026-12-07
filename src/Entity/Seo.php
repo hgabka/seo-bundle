@@ -15,7 +15,9 @@ use Symfony\Component\Validator\Constraints as Assert;
  * Seo metadata for entities.
  *
  * @ORM\Entity(repositoryClass="Hgabka\SeoBundle\Repository\SeoRepository")
+ *
  * @ORM\Table(name="hg_seo_seo", indexes={@ORM\Index(name="idx_seo_lookup", columns={"ref_id", "ref_entity_name"})})
+ *
  * @ORM\ChangeTrackingPolicy("DEFERRED_EXPLICIT")
  */
 #[ORM\Entity(repositoryClass: SeoRepository::class)]
@@ -28,7 +30,6 @@ class Seo
     #[ORM\Column(type: 'integer')]
     #[ORM\GeneratedValue(strategy: 'AUTO')]
     protected ?int $id = null;
-
 
     #[ORM\Column(name: 'meta_title', type: 'string', nullable: true)]
     #[Assert\Length(max: 65)]
@@ -65,7 +66,7 @@ class Seo
 
     #[ORM\Column(name: 'ref_entity_name', type: 'string', nullable: true)]
     protected ?string $refEntityName = null;
-    
+
     #[ORM\Column(name: 'og_url', type: 'string', nullable: true)]
     protected ?string $ogUrl = null;
 
@@ -93,7 +94,6 @@ class Seo
     #[ORM\ManyToOne(targetEntity: Media::class)]
     #[ORM\JoinColumn(name: 'twitter_image_id', referencedColumnName: 'id')]
     protected ?Media $twitterImage = null;
-
 
     public function __toString(): string
     {
@@ -326,7 +326,7 @@ class Seo
     public function setOgArticleAuthor(?string $ogArticleAuthor): static
     {
         $this->ogArticleAuthor = $ogArticleAuthor;
-        
+
         return $this;
     }
 
@@ -344,7 +344,7 @@ class Seo
     public function setOgArticlePublisher(?string $ogArticlePublisher): static
     {
         $this->ogArticlePublisher = $ogArticlePublisher;
-        
+
         return $this;
     }
 
@@ -362,7 +362,7 @@ class Seo
     public function setOgArticleSection(?string $ogArticleSection): static
     {
         $this->ogArticleSection = $ogArticleSection;
-        
+
         return $this;
     }
 

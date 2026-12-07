@@ -59,7 +59,7 @@ class SeoType extends AbstractType
 
         $builder->get('metaRobots')
             ->addModelTransformer(new CallbackTransformer(
-                function ($original) {
+                static function ($original) {
                     // string to array
                     $array = explode(',', $original ?? '');
                     // trim all the values
@@ -67,7 +67,7 @@ class SeoType extends AbstractType
 
                     return $array;
                 },
-                function ($submitted) {
+                static function ($submitted) {
                     // trim all the values
                     $value = array_map('trim', $submitted);
                     // join together
@@ -93,7 +93,7 @@ class SeoType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-                'data_class' => Seo::class,
+            'data_class' => Seo::class,
         ]);
     }
 }
