@@ -23,29 +23,29 @@ class Order
     /**
      * @var string REQUIRED! The unique identifier for this Order/Transaction
      */
-    protected $transactionID;
+    protected ?string $transactionID = null;
 
     /**
      * @var string the name of the store that handled the Order/Transaction
      */
-    protected $storeName = '';
+    protected string $storeName = '';
 
     protected $shippingTotal = '';
 
     /**
      * @var string city the order was shipped to
      */
-    protected $city = '';
+    protected string $city = '';
 
     /**
      * @var string state or province the order was shipped to
      */
-    protected $stateOrProvince = '';
+    protected string $stateOrProvince = '';
 
     /**
      * @var string country the order was shipped to
      */
-    protected $country = '';
+    protected string $country = '';
 
     /**
      * @param $id number The ID
