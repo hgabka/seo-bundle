@@ -15,7 +15,9 @@ use Twig\TwigFunction;
  */
 class SeoTwigExtension extends AbstractExtension
 {
-    public function __construct(protected EntityManager $em, protected SeoManager $seoManager) {}
+    public function __construct(protected EntityManager $em, protected SeoManager $seoManager)
+    {
+    }
 
     /**
      * Returns a list of functions to add to the existing list.
@@ -70,7 +72,7 @@ class SeoTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param string $template    The template
+     * @param string $template The template
      */
     public function renderGeneralSeoMetadata(Environment $environment, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
@@ -113,7 +115,7 @@ class SeoTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param null|string  $default if given we'll return this text if no SEO title was found
+     * @param null|string $default if given we'll return this text if no SEO title was found
      *
      * @return string
      */

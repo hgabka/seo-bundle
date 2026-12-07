@@ -2,7 +2,6 @@
 
 namespace Hgabka\SeoBundle\Admin\Menu;
 
-use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Admin\RobotsAdmin;
 use Hgabka\SeoBundle\Admin\SeoAdmin;
 use Sonata\AdminBundle\Event\ConfigureMenuEvent;
@@ -12,7 +11,9 @@ class AdminMenuListener
     /**
      * AdminMenuListener constructor.
      */
-    public function __construct(protected SeoAdmin $seoAdmin, protected RobotsAdmin $robotsAdmin) {}
+    public function __construct(protected SeoAdmin $seoAdmin, protected RobotsAdmin $robotsAdmin)
+    {
+    }
 
     public function addMenuItems(ConfigureMenuEvent $event): void
     {

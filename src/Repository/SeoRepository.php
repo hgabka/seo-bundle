@@ -6,6 +6,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
+use SortDirection;
 
 /**
  * Repository for Seo.
@@ -21,6 +22,8 @@ class SeoRepository extends ServiceEntityRepository
 
     /**
      * Find the seo information for the given entity.
+     *
+     * @param mixed $entity
      *
      * @return Seo
      */
@@ -53,7 +56,7 @@ class SeoRepository extends ServiceEntityRepository
                 ->createQueryBuilder('s')
                 ->where('s.refId IS NULL')
                 ->andWhere('s.refEntityName IS NULL')
-                ->orderBy('s.id', \SortDirection::Descending)
+                ->orderBy('s.id', SortDirection::Descending)
                 ->setMaxResults(1)
                 ->getQuery()
                 ->getOneOrNullResult()
