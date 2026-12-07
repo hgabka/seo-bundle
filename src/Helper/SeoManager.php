@@ -118,7 +118,7 @@ class SeoManager
      *
      * @return string
      */
-    public function getTitleForPageOrDefault(?AbstractPage $entity = null, $default = null)
+    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null)
     {
         if (null === $entity) {
             return $default;
@@ -149,7 +149,7 @@ class SeoManager
      *
      * @return string
      */
-    public function getAbsoluteUrl($url, $host = null)
+    public function getAbsoluteUrl(string $url, ?string $host = null)
     {
         $validUrl = filter_var($url, FILTER_VALIDATE_URL);
         $host = rtrim($host, '/');
