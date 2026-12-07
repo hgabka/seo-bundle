@@ -82,7 +82,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * @return string the HTML rendered
      */
-    public function renderInitialize(Environment $environment, ?array $options = null)
+    public function renderInitialize(Environment $environment, ?array $options = null): string
     {
         if (null === $options) {
             $options = [];
@@ -107,7 +107,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * @return string the HTML rendered
      */
-    public function renderECommerceTracking(Environment $environment, Order $order)
+    public function renderECommerceTracking(Environment $environment, Order $order): string
     {
         $order = $this->orderPreparer->prepare($order);
         $options = $this->orderConverter->convert($order);
@@ -140,7 +140,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * @return bool
      */
-    private function isOptionSet($arr, $option)
+    private function isOptionSet($arr, $option): bool
     {
         return !isset($arr[$option]) || !empty($arr[$option]);
     }
