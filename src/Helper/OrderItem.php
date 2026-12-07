@@ -10,17 +10,17 @@ class OrderItem
     /**
      * @var string REQUIRED! The unique productcode
      */
-    protected $sku;
+    protected ?string $sku = null;
 
     /**
      * @var string the name of the product
      */
-    protected $name = '';
+    protected string $name = '';
 
     /**
      * @var string category or variation
      */
-    protected $categoryOrVariation = '';
+    protected string $categoryOrVariation = '';
 
     /**
      * @var number REQUIRED! The price of a single unity

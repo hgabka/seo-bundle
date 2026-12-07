@@ -16,15 +16,7 @@ use Hgabka\UtilsBundle\Helper\FormWidgets\Tabs\Tab;
  */
 class NodeListener
 {
-    /**
-     * @var EntityManager
-     */
-    private $em;
-
-    public function __construct(EntityManager $em)
-    {
-        $this->em = $em;
-    }
+    public function __construct(private EntityManager $em) {}
 
     public function adaptForm(AdaptFormEvent $event): void
     {

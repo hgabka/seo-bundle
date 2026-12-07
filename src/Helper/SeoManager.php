@@ -18,40 +18,33 @@ use const FILTER_VALIDATE_URL;
 
 class SeoManager
 {
-    /** @var EntityManagerInterface */
-    protected $manager;
-
-    /** @var HgabkaUtils */
-    protected $hgabkaUtils;
+    protected ?HgabkaUtils $hgabkaUtils = null;
 
     /**
      * Website title defined in your parameters.
-     *
-     * @var string
      */
-    private $websiteTitle;
+    private ?string $websiteTitle = null;
 
     /**
      * Project dir
-     *
-     * @var string
      */
-    private $projectDir;
+    private ?string $projectDir = null;
 
     /**
      * Saves querying the db multiple times, if you happen to use any of the defined
      * functions more than once in your templates.
-     *
-     * @var array
      */
-    private $seoCache = [];
+    private array $seoCache = [];
 
     /**
      * SeoManager constructor.
      */
-    public function __construct(EntityManagerInterface $manager, HgabkaUtils $utils, string $websiteTitle, string $projectDir)
-    {
-        $this->manager = $manager;
+    public function __construct(
+        protected EntityManagerInterface $manager,
+        HgabkaUtils $utils,
+        string $websiteTitle,
+        string $projectDir,
+    ) {
         $this->hgabkaUtils = $utils;
         $this->websiteTitle = $websiteTitle;
         $this->projectDir = $projectDir;

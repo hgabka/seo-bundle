@@ -15,15 +15,13 @@ use Twig_Error_Runtime;
  */
 class GoogleAnalyticsTwigExtension extends AbstractExtension
 {
-    protected $accountVarName = 'account_id';
+    protected string $accountVarName = 'account_id';
 
     protected $accountId;
 
-    /** @var OrderPreparer */
-    protected $orderPreparer;
+    protected ?OrderPreparer $orderPreparer = null;
 
-    /** @var OrderConverter */
-    protected $orderConverter;
+    protected ?OrderConverter $orderConverter = null;
 
     /**
      * Returns a list of functions to add to the existing list.
