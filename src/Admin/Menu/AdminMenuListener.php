@@ -28,7 +28,7 @@ class AdminMenuListener
         $this->robotsAdmin = $robotsAdmin;
     }
 
-    public function addMenuItems(ConfigureMenuEvent $event)
+    public function addMenuItems(ConfigureMenuEvent $event): void
     {
         $menu = $event->getMenu();
         $group = $menu->getChild('hg_seo.group');
@@ -41,21 +41,21 @@ class AdminMenuListener
                 $url = $this->seoAdmin->generateMenuUrl('create');
 
                 $searchCh = $group->addChild('hg_seo.admin.label.seo', [
-                        'label' => 'hg_seo.admin.label.seo',
-                        'route' => $url['route'],
-                    ])
+                    'label' => 'hg_seo.admin.label.seo',
+                    'route' => $url['route'],
+                ])
                                       ->setExtra('icon', '<i class="fa fa-google"></i>')
-                    ;
+                ;
             }
             if ($this->robotsAdmin->hasAccess('create')) {
                 $url = $this->robotsAdmin->generateMenuUrl('create');
 
                 $searchCh = $group->addChild('hg_seo.admin.label.robots', [
-                        'label' => 'hg_seo.admin.label.robots',
-                        'route' => $url['route'],
-                    ])
+                    'label' => 'hg_seo.admin.label.robots',
+                    'route' => $url['route'],
+                ])
                                       ->setExtra('icon', '<i class="fa fa-android"></i>')
-                    ;
+                ;
             }
         }
     }

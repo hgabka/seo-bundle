@@ -8,6 +8,7 @@ use Hgabka\SeoBundle\Helper\OrderPreparer;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use Twig_Error_Runtime;
 
 /**
  * Twig extensions for Google Analytics.
@@ -48,7 +49,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * @param string $id the Google Analytics Account ID
      */
-    public function setAccountID($id)
+    public function setAccountID($id): void
     {
         $this->accountId = $id;
     }
@@ -56,7 +57,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * @param OrderPreparer $preparer
      */
-    public function setOrderPreparer($preparer)
+    public function setOrderPreparer($preparer): void
     {
         $this->orderPreparer = $preparer;
     }
@@ -64,7 +65,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * @param OrderConverter $converter
      */
-    public function setOrderConverter($converter)
+    public function setOrderConverter($converter): void
     {
         $this->orderConverter = $converter;
     }
@@ -77,7 +78,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      * @param $environment \Twig_Environment
      * @param $options     array|null        Example: {account_id: 'UA-XXXXX-Y'}
      *
-     * @throws \Twig_Error_Runtime when the Google Analytics ID is nowhere to be found
+     * @throws Twig_Error_Runtime when the Google Analytics ID is nowhere to be found
      *
      * @return string the HTML rendered
      */
@@ -95,7 +96,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
         $options = array_merge($defaults, $options);
 
         if (!$this->isOptionSet($options, $this->accountVarName)) {
-            throw new \Twig_Error_Runtime("The google_analytics_initialize function depends on a Google Analytics account ID. You can either pass this along in the initialize_google_analytics function ($this->accountVarName), provide a variable under 'parameters.google.analytics.account_id'.");
+            throw new Twig_Error_Runtime("The google_analytics_initialize function depends on a Google Analytics account ID. You can either pass this along in the initialize_google_analytics function ($this->accountVarName), provide a variable under 'parameters.google.analytics.account_id'.");
         }
 
         $template = $environment->load('@HgabkaSeo/GoogleAnalyticsTwigExtension/init.html.twig');
@@ -124,7 +125,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      * @param string $option the key in the $arr array
      * @param mixed  $value  the new value if the option wasn't set already
      */
-    private function setOptionIfNotSet(& $arr, $option, $value)
+    private function setOptionIfNotSet(&$arr, $option, $value): void
     {
         if ($this->isOptionSet($arr, $option)) {
             $arr[$option] = $value;

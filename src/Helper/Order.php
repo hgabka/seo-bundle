@@ -2,6 +2,8 @@
 
 namespace Hgabka\SeoBundle\Helper;
 
+use function count;
+
 /**
  * Simple helper class to do E-Commerce Tracking.
  * Create one of these objects and pass it along to the google_analytics_ecommerce_tracking Twig function.
@@ -192,7 +194,7 @@ class Order
      */
     private function accumulatePropertyOnOrderItems($property)
     {
-        if (0 === \count($this->orderItems)) {
+        if (0 === count($this->orderItems)) {
             return '';
         }
 

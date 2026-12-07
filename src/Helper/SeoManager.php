@@ -2,18 +2,19 @@
 
 namespace Hgabka\SeoBundle\Helper;
 
-use function array_key_exists;
 use Doctrine\ORM\EntityManagerInterface;
-use function filter_var;
-use function get_class;
-use function getimagesize;
 use Hgabka\NodeBundle\Entity\AbstractPage;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Symfony\Component\PropertyAccess\PropertyAccess;
+
+use function array_key_exists;
+use function filter_var;
+use function getimagesize;
 use function is_file;
 use function str_replace;
-use function strpos;
-use Symfony\Component\PropertyAccess\PropertyAccess;
+
+use const FILTER_VALIDATE_URL;
 
 class SeoManager
 {
@@ -61,7 +62,7 @@ class SeoManager
      */
     public function getSeoFor(AbstractPage $entity)
     {
-        $key = md5(get_class($entity) . $entity->getId());
+        $key = md5($entity::class . $entity->getId());
 
         if (!array_key_exists($key, $this->seoCache)) {
             $seo = $this->manager->getRepository(Seo::class)->findOrCreateFor($entity);
@@ -150,7 +151,7 @@ class SeoManager
      */
     public function getAbsoluteUrl($url, $host = null)
     {
-        $validUrl = filter_var($url, \FILTER_VALIDATE_URL);
+        $validUrl = filter_var($url, FILTER_VALIDATE_URL);
         $host = rtrim($host, '/');
 
         if (false === !$validUrl) {
@@ -176,7 +177,7 @@ class SeoManager
         // If the file is missing on disk (e.g. the source media is gone), never fall through to
         // getimagesize() with the original URL: that would issue a synchronous HTTP request back
         // into this very application, which can exhaust the webserver's worker pool under load.
-        if (0 === strpos($src, $this->hgabkaUtils->getSchemeAndHttpHost())) {
+        if (str_starts_with($src, $this->hgabkaUtils->getSchemeAndHttpHost())) {
             $file = str_replace($this->hgabkaUtils->getSchemeAndHttpHost(), $this->projectDir . '/public', $src);
             if (!is_file($file)) {
                 return null;

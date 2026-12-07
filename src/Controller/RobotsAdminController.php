@@ -4,11 +4,15 @@ namespace Hgabka\SeoBundle\Controller;
 
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Robots;
+use RuntimeException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
+
+use function count;
+use function is_array;
 
 class RobotsAdminController extends CRUDController
 {
@@ -61,8 +65,8 @@ class RobotsAdminController extends CRUDController
 
         $form = $this->admin->getForm();
 
-        if (!\is_array($fields = $form->all()) || 0 === \count($fields)) {
-            throw new \RuntimeException('No editable field defined. Did you forget to implement the "configureFormFields" method?');
+        if (!is_array($fields = $form->all()) || 0 === count($fields)) {
+            throw new RuntimeException('No editable field defined. Did you forget to implement the "configureFormFields" method?');
         }
 
         $form->setData($existingObject);

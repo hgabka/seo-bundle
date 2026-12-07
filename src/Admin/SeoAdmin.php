@@ -82,7 +82,7 @@ class SeoAdmin extends AbstractAdmin
 
         $form->get('metaRobots')
                 ->addModelTransformer(new CallbackTransformer(
-                    function ($original) {
+                    static function ($original) {
                         // string to array
                         $array = empty($original) ? [] : explode(',', $original);
 
@@ -91,7 +91,7 @@ class SeoAdmin extends AbstractAdmin
 
                         return $array;
                     },
-                    function ($submitted) {
+                    static function ($submitted) {
                         // trim all the values
                         $value = array_map('trim', $submitted);
                         // join together
@@ -171,12 +171,12 @@ class SeoAdmin extends AbstractAdmin
         ->end()
         ->with('hg_seo.pagetabs.twittercards')
             ->add('twitterTitle', TextType::class, [
-            'label' => 'hg_seo.form.twitter.title',
-            'required' => false,
-            'attr' => [
-                'info_text' => 'hg_seo.form.twitter.title_info_text',
-            ],
-        ])
+                'label' => 'hg_seo.form.twitter.title',
+                'required' => false,
+                'attr' => [
+                    'info_text' => 'hg_seo.form.twitter.title_info_text',
+                ],
+            ])
                 ->add('twitterDescription', TextareaType::class, [
                     'label' => 'hg_seo.form.twitter.description',
                     'required' => false,
