@@ -72,7 +72,7 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "hgabka/utils-bundle": "^7.1|^8.0",
         "symfony/framework-bundle": "^7.0|^8.0",
         "hgabka/media-bundle": "^7.1|^8.0"
