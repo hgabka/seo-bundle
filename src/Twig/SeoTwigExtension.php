@@ -69,7 +69,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderSeoMetadataFor(Environment $environment, $entity, $currentNode = null, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig')
+    public function renderSeoMetadataFor(Environment $environment, $entity, $currentNode = null, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
         $seo = $this->seoManager->getSeoFor($entity);
         $template = $environment->load($template);
@@ -90,7 +90,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderGeneralSeoMetadata(Environment $environment, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig')
+    public function renderGeneralSeoMetadata(Environment $environment, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
         $seo = $this->seoManager->getGeneralSeo();
         $template = $environment->load($template);
@@ -108,7 +108,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return null|array
      */
-    public function getImageDimensions($src)
+    public function getImageDimensions($src): ?array
     {
         return $this->seoManager->getImageDimensions($src);
     }

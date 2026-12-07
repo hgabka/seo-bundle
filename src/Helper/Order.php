@@ -52,7 +52,7 @@ class Order
      *
      * @return $this
      */
-    public function setTransactionID($id)
+    public function setTransactionID($id): static
     {
         $this->transactionID = $id;
 
@@ -72,7 +72,7 @@ class Order
      *
      * @return $this
      */
-    public function setStoreName($name)
+    public function setStoreName($name): static
     {
         $this->storeName = $name;
 
@@ -110,7 +110,7 @@ class Order
      *
      * @return $this
      */
-    public function setShippingTotal($total)
+    public function setShippingTotal($total): static
     {
         $this->shippingTotal = (float) $total;
 
@@ -130,7 +130,7 @@ class Order
      *
      * @return $this
      */
-    public function setCity($city)
+    public function setCity($city): static
     {
         $this->city = $city;
 
@@ -150,7 +150,7 @@ class Order
      *
      * @return $this
      */
-    public function setStateOrProvince($stateOrProvince)
+    public function setStateOrProvince($stateOrProvince): static
     {
         $this->stateOrProvince = $stateOrProvince;
 
@@ -170,7 +170,7 @@ class Order
      *
      * @return $this
      */
-    public function setCountry($country)
+    public function setCountry($country): static
     {
         $this->country = $country;
 

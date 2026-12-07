@@ -12,7 +12,7 @@ class OrderConverter
      *
      * @return array
      */
-    public function convert(Order $order)
+    public function convert(Order $order): array
     {
         $orderItems = [];
 
@@ -48,7 +48,7 @@ class OrderConverter
      *
      * @return string
      */
-    protected function formatNumber($number)
+    protected function formatNumber($number): string
     {
         return number_format((float) $number, 2, '.', '');
     }

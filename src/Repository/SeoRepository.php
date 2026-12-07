@@ -24,7 +24,7 @@ class SeoRepository extends ServiceEntityRepository
      *
      * @return Seo
      */
-    public function findFor($entity)
+    public function findFor($entity): ?object
     {
         return $this->findOneBy(['refId' => $entity->getId(), 'refEntityName' => ClassLookup::getClass($entity)]);
     }
@@ -46,7 +46,7 @@ class SeoRepository extends ServiceEntityRepository
         return $seo;
     }
 
-    public function findGeneral()
+    public function findGeneral(): mixed
     {
         return
             $this

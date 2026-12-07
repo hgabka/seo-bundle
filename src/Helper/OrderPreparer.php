@@ -19,7 +19,7 @@ class OrderPreparer
      *
      * @return Order
      */
-    public function prepare(Order $order)
+    public function prepare(Order $order): Order
     {
         /** @var OrderItem[] $orderItems */
         $orderItems = $order->orderItems;
