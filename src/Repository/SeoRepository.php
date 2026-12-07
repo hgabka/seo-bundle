@@ -53,7 +53,7 @@ class SeoRepository extends ServiceEntityRepository
                 ->createQueryBuilder('s')
                 ->where('s.refId IS NULL')
                 ->andWhere('s.refEntityName IS NULL')
-                ->orderBy('s.id', 'DESC')
+                ->orderBy('s.id', \SortDirection::Descending)
                 ->setMaxResults(1)
                 ->getQuery()
                 ->getOneOrNullResult()
