@@ -104,7 +104,7 @@ class SeoManager
     }
 
     /**
-     * @param null|string  $default if given we'll return this text if no SEO title was found
+     * @param null|string $default if given we'll return this text if no SEO title was found
      *
      * @return string
      */
