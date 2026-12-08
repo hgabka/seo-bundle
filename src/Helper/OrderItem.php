@@ -55,6 +55,8 @@ class OrderItem
     }
 
     /**
+     * @param mixed $name
+     *
      * @return $this
      */
     public function setName($name): static
@@ -111,6 +113,7 @@ class OrderItem
     /**
      * REQUIRED!
      *
+     * @param mixed $quantity
      *
      * @return $this
      */
@@ -140,6 +143,8 @@ class OrderItem
     }
 
     /**
+     * @param mixed $taxes
+     *
      * @return $this
      */
     public function setTaxes($taxes): static
