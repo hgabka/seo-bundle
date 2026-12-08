@@ -49,8 +49,6 @@ class Order
 
     /**
      * @param $id number The ID
-     *
-     * @return $this
      */
     public function setTransactionID(?string $id): static
     {
@@ -66,8 +64,6 @@ class Order
 
     /**
      * @param $name string The name of the store
-     *
-     * @return $this
      */
     public function setStoreName(string $name): static
     {
@@ -101,8 +97,6 @@ class Order
 
     /**
      * @param $total string|number
-     *
-     * @return $this
      */
     public function setShippingTotal($total): static
     {
@@ -121,8 +115,6 @@ class Order
 
     /**
      * @param $city string
-     *
-     * @return $this
      */
     public function setCity(string $city): static
     {
@@ -138,8 +130,6 @@ class Order
 
     /**
      * @param $stateOrProvince string
-     *
-     * @return $this
      */
     public function setStateOrProvince(string $stateOrProvince): static
     {
@@ -155,8 +145,6 @@ class Order
 
     /**
      * @param $country string
-     *
-     * @return $this
      */
     public function setCountry(string $country): static
     {
@@ -173,7 +161,6 @@ class Order
     /**
      * Loops over the OrderItems and accumulates the value of the given property. Can also be a getter.
      *
-     * @param mixed $property
      *
      * @return int|string
      */
