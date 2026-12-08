@@ -33,12 +33,12 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
         return [
             new TwigFunction(
                 'google_analytics_initialize',
-                [$this, 'renderInitialize'],
+                $this->renderInitialize(...),
                 ['is_safe' => ['html'], 'needs_environment' => true]
             ),
             new TwigFunction(
                 'google_analytics_track_order',
-                [$this, 'renderECommerceTracking'],
+                $this->renderECommerceTracking(...),
                 ['is_safe' => ['html'], 'needs_environment' => true]
             ),
         ];
