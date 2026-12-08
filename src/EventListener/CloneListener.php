@@ -13,8 +13,7 @@ use Hgabka\UtilsBundle\Helper\CloneHelper;
 class CloneListener
 {
     /**
-     * @param EntityManager $em          The entity manager
-     * @param CloneHelper   $cloneHelper The clone helper
+     * @param EntityManager $em The entity manager
      */
     public function __construct(private EntityManager $em, private CloneHelper $cloneHelper)
     {

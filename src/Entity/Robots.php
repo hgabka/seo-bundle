@@ -37,8 +37,6 @@ class Robots
      * Set id.
      *
      * @param int $id The unique identifier
-     *
-     * @return AbstractEntity
      */
     public function setId(?int $id): self
     {

@@ -39,8 +39,6 @@ class OrderItem
 
     /**
      * @param $sku string
-     *
-     * @return $this
      */
     public function setSKU(?string $sku): static
     {
@@ -54,11 +52,6 @@ class OrderItem
         return $this->sku;
     }
 
-    /**
-     * @param mixed $name
-     *
-     * @return $this
-     */
     public function setName(string $name): static
     {
         $this->name = $name;
@@ -73,8 +66,6 @@ class OrderItem
 
     /**
      * @param $catOrVar string
-     *
-     * @return $this
      */
     public function setCategoryOrVariation(string $catOrVar): static
     {
@@ -92,8 +83,6 @@ class OrderItem
      * REQUIRED!
      *
      * @param $unitPrice number|string
-     *
-     * @return $this
      */
     public function setUnitPrice($unitPrice): static
     {
@@ -102,9 +91,6 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return number
-     */
     public function getUnitPrice(): int|float|null
     {
         return $this->unitPrice;
@@ -114,8 +100,6 @@ class OrderItem
      * REQUIRED!
      *
      * @param mixed $quantity
-     *
-     * @return $this
      */
     public function setQuantity($quantity): static
     {
@@ -124,9 +108,6 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return int|number
-     */
     public function getQuantity(): int|float
     {
         return $this->quantity;
@@ -134,19 +115,12 @@ class OrderItem
 
     /**
      * The total value of the OrderItem (excluding taxes).
-     *
-     * @return number
      */
     public function getValue(): int|float
     {
         return $this->unitPrice * $this->quantity;
     }
 
-    /**
-     * @param mixed $taxes
-     *
-     * @return $this
-     */
     public function setTaxes($taxes): static
     {
         $this->taxes = (float) $taxes;
@@ -154,9 +128,6 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return number
-     */
     public function getTaxes(): int|float|null
     {
         return $this->taxes;

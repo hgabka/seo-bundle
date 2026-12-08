@@ -50,9 +50,7 @@ class SeoTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param object $entity      The entity
-     * @param mixed  $currentNode The current node
-     * @param string $template    The template
+     * @param mixed $currentNode The current node
      */
     public function renderSeoMetadataFor(Environment $environment, object $entity, $currentNode = null, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
@@ -68,9 +66,6 @@ class SeoTwigExtension extends AbstractExtension
         );
     }
 
-    /**
-     * @param string $template The template
-     */
     public function renderGeneralSeoMetadata(Environment $environment, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
         $seo = $this->seoManager->getGeneralSeo();

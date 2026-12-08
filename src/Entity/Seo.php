@@ -112,9 +112,6 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return Seo
-     */
     public function setOgUrl(?string $url): static
     {
         $this->ogUrl = $url;
@@ -132,9 +129,6 @@ class Seo
         return $this->metaTitle;
     }
 
-    /**
-     * @return string
-     */
     public function setMetaTitle(?string $title): static
     {
         $this->metaTitle = $title;
@@ -147,9 +141,6 @@ class Seo
         return $this->metaAuthor;
     }
 
-    /**
-     * @return Seo
-     */
     public function setMetaAuthor(?string $meta): static
     {
         $this->metaAuthor = $meta;
@@ -162,9 +153,6 @@ class Seo
         return $this->metaDescription;
     }
 
-    /**
-     * @return Seo
-     */
     public function setMetaDescription(?string $meta): static
     {
         $this->metaDescription = $meta;
@@ -177,9 +165,6 @@ class Seo
         return $this->metaRobots;
     }
 
-    /**
-     * @return Seo
-     */
     public function setMetaRobots(?string $meta): static
     {
         $this->metaRobots = $meta;
@@ -192,9 +177,6 @@ class Seo
         return $this->extraMetadata;
     }
 
-    /**
-     * @return Seo
-     */
     public function setExtraMetadata(?string $extraMetadata): static
     {
         $this->extraMetadata = $extraMetadata;
@@ -202,9 +184,6 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return Seo
-     */
     public function setOgDescription(?string $ogDescription): static
     {
         $this->ogDescription = $ogDescription;
@@ -212,17 +191,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgDescription(): ?string
     {
         return $this->ogDescription;
     }
 
-    /**
-     * @return Seo
-     */
     public function setOgImage(?Media $ogImage = null): static
     {
         $this->ogImage = $ogImage;
@@ -230,17 +203,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgImage(): ?Media
     {
         return $this->ogImage;
     }
 
-    /**
-     * @return Seo
-     */
     public function setOgTitle(?string $ogTitle): static
     {
         $this->ogTitle = $ogTitle;
@@ -248,17 +215,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgTitle(): ?string
     {
         return $this->ogTitle;
     }
 
-    /**
-     * @return Seo
-     */
     public function setOgType(?string $ogType): static
     {
         $this->ogType = $ogType;
@@ -266,25 +227,16 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgType(): ?string
     {
         return $this->ogType;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgArticleAuthor(): ?string
     {
         return $this->ogArticleAuthor;
     }
 
-    /**
-     * @param mixed $ogArticleAuthor
-     */
     public function setOgArticleAuthor(?string $ogArticleAuthor): static
     {
         $this->ogArticleAuthor = $ogArticleAuthor;
@@ -292,17 +244,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgArticlePublisher(): ?string
     {
         return $this->ogArticlePublisher;
     }
 
-    /**
-     * @param mixed $ogArticlePublisher
-     */
     public function setOgArticlePublisher(?string $ogArticlePublisher): static
     {
         $this->ogArticlePublisher = $ogArticlePublisher;
@@ -310,17 +256,11 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOgArticleSection(): ?string
     {
         return $this->ogArticleSection;
     }
 
-    /**
-     * @param mixed $ogArticleSection
-     */
     public function setOgArticleSection(?string $ogArticleSection): static
     {
         $this->ogArticleSection = $ogArticleSection;
@@ -404,11 +344,6 @@ class Seo
         return $this->refEntityName;
     }
 
-    /**
-     * @param AbstractEntity $entity
-     *
-     * @return Seo
-     */
     public function setRef(?EntityInterface $entity = null): static
     {
         $this->setRefId($entity ? $entity->getId() : null);

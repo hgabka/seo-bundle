@@ -33,12 +33,12 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
         return [
             new TwigFunction(
                 'google_analytics_initialize',
-                [$this, 'renderInitialize'],
+                $this->renderInitialize(...),
                 ['is_safe' => ['html'], 'needs_environment' => true]
             ),
             new TwigFunction(
                 'google_analytics_track_order',
-                [$this, 'renderECommerceTracking'],
+                $this->renderECommerceTracking(...),
                 ['is_safe' => ['html'], 'needs_environment' => true]
             ),
         ];
@@ -113,9 +113,9 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * Prefer the given option if already set. Otherwise set the value given.
      *
-     * @param array  &$arr   This is modified in place
-     * @param string $option the key in the $arr array
-     * @param mixed  $value  the new value if the option wasn't set already
+     * @param array       &$arr   This is modified in place
+     * @param string      $option the key in the $arr array
+     * @param null|string $value  the new value if the option wasn't set already
      */
     private function setOptionIfNotSet(array &$arr, string $option, ?string $value): void
     {
