@@ -147,3 +147,7 @@ MIT, lásd: [LICENSE](LICENSE).
 
 - Docblock-javítások.
 - BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.9.
+
+## 8.4.1
+
+- Négy osztály `readonly class` lett.
