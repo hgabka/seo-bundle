@@ -344,9 +344,6 @@ class Seo
         return $this->refEntityName;
     }
 
-    /**
-     * @param AbstractEntity $entity
-     */
     public function setRef(?EntityInterface $entity = null): static
     {
         $this->setRefId($entity ? $entity->getId() : null);

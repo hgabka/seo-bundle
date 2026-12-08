@@ -14,7 +14,6 @@ class CloneListener
 {
     /**
      * @param EntityManager $em          The entity manager
-     * @param CloneHelper   $cloneHelper The clone helper
      */
     public function __construct(private EntityManager $em, private CloneHelper $cloneHelper)
     {
