@@ -6,7 +6,7 @@ use Hgabka\SeoBundle\Admin\RobotsAdmin;
 use Hgabka\SeoBundle\Admin\SeoAdmin;
 use Sonata\AdminBundle\Event\ConfigureMenuEvent;
 
-class AdminMenuListener
+readonly class AdminMenuListener
 {
     /**
      * AdminMenuListener constructor.

@@ -14,7 +14,7 @@ use Hgabka\UtilsBundle\Helper\FormWidgets\Tabs\Tab;
 /**
  * This will add a seo tab on each page.
  */
-class NodeListener
+readonly class NodeListener
 {
     public function __construct(private EntityManager $em)
     {

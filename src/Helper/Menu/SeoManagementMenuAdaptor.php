@@ -8,7 +8,7 @@ use Hgabka\UtilsBundle\Helper\Menu\MenuItem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
-class SeoManagementMenuAdaptor implements MenuAdaptorInterface
+readonly class SeoManagementMenuAdaptor implements MenuAdaptorInterface
 {
     public function __construct(private AuthorizationCheckerInterface $authorizationChecker)
     {

@@ -10,7 +10,7 @@ use Hgabka\UtilsBundle\Helper\CloneHelper;
 /**
  * This event will make sure the seo metadata is copied when a page is cloned.
  */
-class CloneListener
+readonly class CloneListener
 {
     /**
      * @param EntityManager $em The entity manager
