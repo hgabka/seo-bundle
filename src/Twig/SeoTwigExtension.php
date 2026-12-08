@@ -4,8 +4,8 @@ namespace Hgabka\SeoBundle\Twig;
 
 use Doctrine\ORM\EntityManager;
 use Hgabka\NodeBundle\Entity\AbstractPage;
-use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\SeoBundle\Helper\SeoManager;
+use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -41,10 +41,8 @@ class SeoTwigExtension extends AbstractExtension
     /**
      * Validates the $url value as URL (according to » http://www.faqs.org/rfcs/rfc2396), optionally with required components.
      * It will just return the url if it's valid. If it starts with '/', the $host will be prepended.
-     *
-     * @return string
      */
-    public function getAbsoluteUrl(string $url, ?string $host = null): string|bool
+    public function getAbsoluteUrl(string $url, ?string $host = null): string|false
     {
         return $this->seoManager->getAbsoluteUrl($url, $host);
     }
@@ -52,7 +50,7 @@ class SeoTwigExtension extends AbstractExtension
     /**
      * @param mixed $currentNode The current node
      */
-    public function renderSeoMetadataFor(Environment $environment, object $entity, $currentNode = null, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
+    public function renderSeoMetadataFor(Environment $environment, EntityInterface $entity, $currentNode = null, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
         $seo = $this->seoManager->getSeoFor($entity);
         $template = $environment->load($template);
@@ -79,7 +77,7 @@ class SeoTwigExtension extends AbstractExtension
         );
     }
 
-    public function getImageDimensions($src): ?array
+    public function getImageDimensions(string $src): ?array
     {
         return $this->seoManager->getImageDimensions($src);
     }
@@ -91,7 +89,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
-    public function getTitleFor(AbstractPage $entity)
+    public function getTitleFor(AbstractPage $entity): string
     {
         return $this->seoManager->getTitleFor($entity);
     }
@@ -101,17 +99,15 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
-    public function getTitle()
+    public function getTitle(): string
     {
         return $this->seoManager->getTitle();
     }
 
     /**
      * @param null|string $default if given we'll return this text if no SEO title was found
-     *
-     * @return string
      */
-    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null)
+    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null): ?string
     {
         return $this->seoManager->getTitleForPageOrDefault($entity, $default);
     }

@@ -5,6 +5,7 @@ namespace Hgabka\SeoBundle\Helper;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\NodeBundle\Entity\AbstractPage;
 use Hgabka\SeoBundle\Entity\Seo;
+use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
@@ -12,23 +13,25 @@ use function array_key_exists;
 use function filter_var;
 use function getimagesize;
 use function is_file;
+use function rtrim;
 use function str_replace;
+use function str_starts_with;
 
 use const FILTER_VALIDATE_URL;
 
 class SeoManager
 {
-    protected ?HgabkaUtils $hgabkaUtils = null;
+    protected HgabkaUtils $hgabkaUtils;
 
     /**
      * Website title defined in your parameters.
      */
-    private ?string $websiteTitle = null;
+    private string $websiteTitle;
 
     /**
      * Project dir
      */
-    private ?string $projectDir = null;
+    private string $projectDir;
 
     /**
      * Saves querying the db multiple times, if you happen to use any of the defined
@@ -50,10 +53,7 @@ class SeoManager
         $this->projectDir = $projectDir;
     }
 
-    /**
-     * @return Seo
-     */
-    public function getSeoFor(AbstractPage $entity)
+    public function getSeoFor(EntityInterface $entity): Seo
     {
         $key = md5($entity::class . $entity->getId());
 
@@ -78,7 +78,7 @@ class SeoManager
      *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
-    public function getTitleFor(AbstractPage $entity)
+    public function getTitleFor(AbstractPage $entity): string
     {
         $arr = [];
 
@@ -94,7 +94,7 @@ class SeoManager
      *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
-    public function getTitle()
+    public function getTitle(): string
     {
         $arr = [];
 
@@ -105,10 +105,8 @@ class SeoManager
 
     /**
      * @param null|string $default if given we'll return this text if no SEO title was found
-     *
-     * @return string
      */
-    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null)
+    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null): ?string
     {
         if (null === $entity) {
             return $default;
@@ -125,7 +123,7 @@ class SeoManager
         return $this->getPreferredValue($arr);
     }
 
-    public function getGeneralSeo()
+    public function getGeneralSeo(): ?Seo
     {
         return $this->manager->getRepository(Seo::class)->findGeneral();
     }
@@ -134,26 +132,23 @@ class SeoManager
      * Validates the $url value as URL (according to » http://www.faqs.org/rfcs/rfc2396), optionally with required components.
      * It will just return the url if it's valid. If it starts with '/', the $host will be prepended.
      *
-     * @return string
+     * @return false|string
      */
-    public function getAbsoluteUrl(string $url, ?string $host = null): string|bool
+    public function getAbsoluteUrl(string $url, ?string $host = null): string|false
     {
-        $validUrl = filter_var($url, FILTER_VALIDATE_URL);
-        $host = rtrim($host, '/');
-
-        if (false === !$validUrl) {
+        if (false !== filter_var($url, FILTER_VALIDATE_URL)) {
             // The url is valid
             return $url;
         }
         // Prepend with $host if $url starts with "/"
-        if ('/' === $url[0]) {
-            return $url = $host . $url;
+        if (str_starts_with($url, '/')) {
+            return rtrim((string) $host, '/') . $url;
         }
 
         return false;
     }
 
-    public function getImageDimensions($src): ?array
+    public function getImageDimensions(string $src): ?array
     {
         // Same-host URLs are always expected to resolve to a local file (they come from asset()).
         // If the file is missing on disk (e.g. the source media is gone), never fall through to
@@ -176,13 +171,10 @@ class SeoManager
         return ['width' => $dimensions[0], 'height' => $dimensions[1]];
     }
 
-    /**
-     * @return string
-     */
-    protected function getPreferredValue(array $values)
+    protected function getPreferredValue(array $values): string
     {
         foreach ($values as $v) {
-            if (null !== $v && !empty($v)) {
+            if (!empty($v)) {
                 return $v;
             }
         }
@@ -226,10 +218,7 @@ class SeoManager
         return $seo1;
     }
 
-    /**
-     * @return null|string
-     */
-    private function getSeoTitle(?AbstractPage $entity = null): array|string|null
+    private function getSeoTitle(?AbstractPage $entity = null): ?string
     {
         $seo = $entity ? $this->getSeoFor($entity) : $this->getGeneralSeo();
         if (null !== $seo) {

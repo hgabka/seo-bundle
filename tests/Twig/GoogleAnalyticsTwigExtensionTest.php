@@ -9,6 +9,7 @@ use Hgabka\SeoBundle\Helper\OrderPreparer;
 use Hgabka\SeoBundle\Twig\GoogleAnalyticsTwigExtension;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
+use Twig\Error\RuntimeError;
 use Twig\Loader\FilesystemLoader;
 
 class GoogleAnalyticsTwigExtensionTest extends TestCase
@@ -51,6 +52,31 @@ class GoogleAnalyticsTwigExtensionTest extends TestCase
         $this->assertStringContainsString("'UA-9-9'", $html);
         $this->assertStringContainsString("_gaq.push(['_setDomainName', 'example.com']);", $html);
         $this->assertStringContainsString('googleAnalyticsApi.init(true);', $html);
+    }
+
+    public function testInitializeNeedsAnAccountIdSomewhere(): void
+    {
+        $this->expectException(RuntimeError::class);
+        $this->expectExceptionMessage('google_analytics_initialize');
+
+        (new GoogleAnalyticsTwigExtension())->renderInitialize($this->twig());
+    }
+
+    public function testAnEmptyConfiguredAccountIsNoAccount(): void
+    {
+        $extension = new GoogleAnalyticsTwigExtension();
+        $extension->setAccountID('');
+
+        $this->expectException(RuntimeError::class);
+
+        $extension->renderInitialize($this->twig());
+    }
+
+    public function testTheAccountCanComeFromTheOptionsAlone(): void
+    {
+        $html = (new GoogleAnalyticsTwigExtension())->renderInitialize($this->twig(), ['account_id' => 'UA-5-5']);
+
+        $this->assertStringContainsString("'UA-5-5'", $html);
     }
 
     public function testEcommerceTrackingUsesThePreparerAndTheConverter(): void

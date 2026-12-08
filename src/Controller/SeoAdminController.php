@@ -6,13 +6,14 @@ use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Seo;
 use RuntimeException;
 use Sonata\AdminBundle\Controller\CRUDController;
+use Sonata\AdminBundle\Exception\LockException;
+use Sonata\AdminBundle\Exception\ModelManagerException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function count;
-use function is_array;
 
 class SeoAdminController extends CRUDController
 {
@@ -65,7 +66,7 @@ class SeoAdminController extends CRUDController
 
         $form = $this->admin->getForm();
 
-        if (!is_array($fields = $form->all()) || 0 === count($fields)) {
+        if (0 === count($form->all())) {
             throw new RuntimeException('No editable field defined. Did you forget to implement the "configureFormFields" method?');
         }
 
@@ -106,7 +107,7 @@ class SeoAdminController extends CRUDController
                     $this->handleModelManagerException($e);
 
                     $isFormValid = false;
-                } catch (LockException $e) {
+                } catch (LockException) {
                     $this->addFlash('sonata_flash_error', $this->trans('flash_lock_error', [
                         '%name%' => $this->escapeHtml($this->admin->toString($existingObject)),
                         '%link_start%' => '<a href="' . $this->admin->generateObjectUrl('edit', $existingObject) . '">',

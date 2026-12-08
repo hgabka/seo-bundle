@@ -6,9 +6,9 @@ use Hgabka\SeoBundle\Helper\Order;
 use Hgabka\SeoBundle\Helper\OrderConverter;
 use Hgabka\SeoBundle\Helper\OrderPreparer;
 use Twig\Environment;
+use Twig\Error\RuntimeError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
-use Twig_Error_Runtime;
 
 /**
  * Twig extensions for Google Analytics.
@@ -67,10 +67,9 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * If the options are not set it'll try and load the account ID from your parameters (google.analytics.account_id)
      *
-     * @param $environment \Twig_Environment
-     * @param $options     array|null        Example: {account_id: 'UA-XXXXX-Y'}
+     * @param null|array $options Example: {account_id: 'UA-XXXXX-Y'}
      *
-     * @throws Twig_Error_Runtime when the Google Analytics ID is nowhere to be found
+     * @throws RuntimeError when the Google Analytics ID is nowhere to be found
      *
      * @return string the HTML rendered
      */
@@ -88,7 +87,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
         $options = array_merge($defaults, $options);
 
         if (!$this->isOptionSet($options, $this->accountVarName)) {
-            throw new Twig_Error_Runtime("The google_analytics_initialize function depends on a Google Analytics account ID. You can either pass this along in the initialize_google_analytics function ($this->accountVarName), provide a variable under 'parameters.google.analytics.account_id'.");
+            throw new RuntimeError("The google_analytics_initialize function depends on a Google Analytics account ID. You can either pass this along in the initialize_google_analytics function ($this->accountVarName), provide a variable under 'parameters.google.analytics.account_id'.");
         }
 
         $template = $environment->load('@HgabkaSeo/GoogleAnalyticsTwigExtension/init.html.twig');
@@ -119,7 +118,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      */
     private function setOptionIfNotSet(array &$arr, string $option, ?string $value): void
     {
-        if ($this->isOptionSet($arr, $option)) {
+        if (!$this->isOptionSet($arr, $option)) {
             $arr[$option] = $value;
         }
     }
@@ -132,6 +131,6 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      */
     private function isOptionSet(array $arr, string $option): bool
     {
-        return !isset($arr[$option]) || !empty($arr[$option]);
+        return !empty($arr[$option]);
     }
 }

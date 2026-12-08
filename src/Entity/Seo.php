@@ -352,10 +352,7 @@ class Seo
         return $this;
     }
 
-    /**
-     * @return AbstractEntity
-     */
-    public function getRef(EntityManager $em): mixed
+    public function getRef(EntityManager $em): ?object
     {
         return $em->getRepository($this->getRefEntityName())->find($this->getRefId());
     }

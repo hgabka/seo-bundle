@@ -28,12 +28,11 @@ readonly class CloneListener
             $seo = $this->em->getRepository(Seo::class)->findFor($originalEntity);
 
             if (null !== $seo) {
-                // @var Seo $clonedSeo
                 $clonedSeo = $this->cloneHelper->deepCloneAndSave($seo);
                 $clonedSeo->setRef($event->getClonedEntity());
 
                 $this->em->persist($clonedSeo);
-                $this->em->flush($clonedSeo);
+                $this->em->flush();
             }
         }
     }

@@ -148,6 +148,8 @@ class SeoManagerTest extends TestCase
             'root relative' => ['/img/a.png', 'https://host.test', 'https://host.test/img/a.png'],
             'host trailing slash' => ['/img/a.png', 'https://host.test/', 'https://host.test/img/a.png'],
             'relative path' => ['img/a.png', 'https://host.test', false],
+            'empty url' => ['', 'https://host.test', false],
+            'root relative without a host' => ['/img/a.png', null, '/img/a.png'],
         ];
     }
 
