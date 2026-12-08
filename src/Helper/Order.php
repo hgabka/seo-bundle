@@ -173,6 +173,7 @@ class Order
     /**
      * Loops over the OrderItems and accumulates the value of the given property. Can also be a getter.
      *
+     * @param mixed $property
      *
      * @return int|string
      */

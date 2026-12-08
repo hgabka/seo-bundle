@@ -42,7 +42,6 @@ class SeoTwigExtension extends AbstractExtension
      * Validates the $url value as URL (according to » http://www.faqs.org/rfcs/rfc2396), optionally with required components.
      * It will just return the url if it's valid. If it starts with '/', the $host will be prepended.
      *
-     *
      * @return string
      */
     public function getAbsoluteUrl(string $url, ?string $host = null)
