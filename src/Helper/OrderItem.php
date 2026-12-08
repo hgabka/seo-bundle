@@ -55,8 +55,6 @@ class OrderItem
     }
 
     /**
-     * @param mixed $name
-     *
      * @return $this
      */
     public function setName($name): static
@@ -105,7 +103,7 @@ class OrderItem
     /**
      * @return number
      */
-    public function getUnitPrice()
+    public function getUnitPrice(): int|float|null
     {
         return $this->unitPrice;
     }
@@ -113,7 +111,6 @@ class OrderItem
     /**
      * REQUIRED!
      *
-     * @param mixed $quantity
      *
      * @return $this
      */
@@ -127,7 +124,7 @@ class OrderItem
     /**
      * @return int|number
      */
-    public function getQuantity()
+    public function getQuantity(): int|float
     {
         return $this->quantity;
     }
@@ -143,8 +140,6 @@ class OrderItem
     }
 
     /**
-     * @param mixed $taxes
-     *
      * @return $this
      */
     public function setTaxes($taxes): static
@@ -157,7 +152,7 @@ class OrderItem
     /**
      * @return number
      */
-    public function getTaxes()
+    public function getTaxes(): int|float|null
     {
         return $this->taxes;
     }

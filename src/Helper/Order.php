@@ -86,7 +86,7 @@ class Order
      *
      * @return string The total. Calculated automatically and returned as string.
      */
-    public function getTotal()
+    public function getTotal(): string|int|float
     {
         return $this->accumulatePropertyOnOrderItems('getValue');
     }
@@ -94,7 +94,7 @@ class Order
     /**
      * @return int|string
      */
-    public function getTaxesTotal()
+    public function getTaxesTotal(): string|int|float
     {
         return $this->accumulatePropertyOnOrderItems('getTaxes');
     }
@@ -114,7 +114,7 @@ class Order
     /**
      * @return string
      */
-    public function getShippingTotal()
+    public function getShippingTotal(): float|string
     {
         return $this->shippingTotal;
     }
@@ -173,7 +173,6 @@ class Order
     /**
      * Loops over the OrderItems and accumulates the value of the given property. Can also be a getter.
      *
-     * @param mixed $property
      *
      * @return int|string
      */

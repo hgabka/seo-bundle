@@ -44,7 +44,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function getAbsoluteUrl(string $url, ?string $host = null)
+    public function getAbsoluteUrl(string $url, ?string $host = null): string|bool
     {
         return $this->seoManager->getAbsoluteUrl($url, $host);
     }
