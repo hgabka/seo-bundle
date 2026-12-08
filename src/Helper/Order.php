@@ -59,10 +59,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getTransactionID()
+    public function getTransactionID(): ?string
     {
         return $this->transactionID;
     }
@@ -79,10 +76,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreName()
+    public function getStoreName(): string
     {
         return $this->storeName;
     }
@@ -137,10 +131,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCity()
+    public function getCity(): string
     {
         return $this->city;
     }
@@ -157,10 +148,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getStateOrProvince()
+    public function getStateOrProvince(): string
     {
         return $this->stateOrProvince;
     }
@@ -177,10 +165,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCountry()
+    public function getCountry(): string
     {
         return $this->country;
     }
@@ -188,11 +173,10 @@ class Order
     /**
      * Loops over the OrderItems and accumulates the value of the given property. Can also be a getter.
      *
-     * @param mixed $property
      *
      * @return int|string
      */
-    private function accumulatePropertyOnOrderItems($property)
+    private function accumulatePropertyOnOrderItems($property): string|int|float
     {
         if (0 === count($this->orderItems)) {
             return '';

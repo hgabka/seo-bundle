@@ -24,7 +24,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return array An array of functions
      */
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return [
             new TwigFunction('render_seo_metadata_for', $this->renderSeoMetadataFor(...), ['is_safe' => ['html'], 'needs_environment' => true]),

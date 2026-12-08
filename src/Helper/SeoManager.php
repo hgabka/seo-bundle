@@ -136,7 +136,7 @@ class SeoManager
      *
      * @return string
      */
-    public function getAbsoluteUrl(string $url, ?string $host = null)
+    public function getAbsoluteUrl(string $url, ?string $host = null): string|bool
     {
         $validUrl = filter_var($url, FILTER_VALIDATE_URL);
         $host = rtrim($host, '/');
@@ -229,7 +229,7 @@ class SeoManager
     /**
      * @return null|string
      */
-    private function getSeoTitle(?AbstractPage $entity = null)
+    private function getSeoTitle(?AbstractPage $entity = null): array|string|null
     {
         $seo = $entity ? $this->getSeoFor($entity) : $this->getGeneralSeo();
         if (null !== $seo) {

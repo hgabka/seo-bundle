@@ -49,17 +49,12 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getSKU()
+    public function getSKU(): ?string
     {
         return $this->sku;
     }
 
     /**
-     * @param mixed $name
-     *
      * @return $this
      */
     public function setName($name): static
@@ -69,10 +64,7 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -89,10 +81,7 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCategoryOrVariation()
+    public function getCategoryOrVariation(): string
     {
         return $this->categoryOrVariation;
     }
@@ -122,7 +111,6 @@ class OrderItem
     /**
      * REQUIRED!
      *
-     * @param mixed $quantity
      *
      * @return $this
      */
@@ -146,14 +134,12 @@ class OrderItem
      *
      * @return number
      */
-    public function getValue()
+    public function getValue(): int|float
     {
         return $this->unitPrice * $this->quantity;
     }
 
     /**
-     * @param mixed $taxes
-     *
      * @return $this
      */
     public function setTaxes($taxes): static
