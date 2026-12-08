@@ -113,6 +113,7 @@ class OrderItem
     /**
      * REQUIRED!
      *
+     * @param mixed $quantity
      *
      * @return $this
      */
@@ -142,6 +143,8 @@ class OrderItem
     }
 
     /**
+     * @param mixed $taxes
+     *
      * @return $this
      */
     public function setTaxes($taxes): static
