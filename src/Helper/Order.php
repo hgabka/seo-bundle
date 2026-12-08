@@ -30,7 +30,7 @@ class Order
      */
     protected string $storeName = '';
 
-    protected $shippingTotal = '';
+    protected float|string $shippingTotal = '';
 
     /**
      * @var string city the order was shipped to

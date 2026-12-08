@@ -25,17 +25,17 @@ class OrderItem
     /**
      * @var number REQUIRED! The price of a single unity
      */
-    protected $unitPrice;
+    protected int|float|null $unitPrice = null;
 
     /**
      * @var number REQUIRED! The quantity in which the item was ordered
      */
-    protected $quantity = 1;
+    protected int|float $quantity = 1;
 
     /**
      * @var number The amount of taxes. Not a percentage value but the actual value. In total. Not for a single item.
      */
-    protected $taxes;
+    protected int|float|null $taxes = null;
 
     /**
      * @param $sku string
