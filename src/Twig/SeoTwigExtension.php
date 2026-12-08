@@ -42,12 +42,10 @@ class SeoTwigExtension extends AbstractExtension
      * Validates the $url value as URL (according to » http://www.faqs.org/rfcs/rfc2396), optionally with required components.
      * It will just return the url if it's valid. If it starts with '/', the $host will be prepended.
      *
-     * @param string $url
-     * @param string $host
      *
      * @return string
      */
-    public function getAbsoluteUrl($url, $host = null)
+    public function getAbsoluteUrl(string $url, ?string $host = null)
     {
         return $this->seoManager->getAbsoluteUrl($url, $host);
     }
@@ -57,7 +55,7 @@ class SeoTwigExtension extends AbstractExtension
      * @param mixed  $currentNode The current node
      * @param string $template    The template
      */
-    public function renderSeoMetadataFor(Environment $environment, $entity, $currentNode = null, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
+    public function renderSeoMetadataFor(Environment $environment, object $entity, $currentNode = null, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
         $seo = $this->seoManager->getSeoFor($entity);
         $template = $environment->load($template);
@@ -74,7 +72,7 @@ class SeoTwigExtension extends AbstractExtension
     /**
      * @param string $template The template
      */
-    public function renderGeneralSeoMetadata(Environment $environment, $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
+    public function renderGeneralSeoMetadata(Environment $environment, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {
         $seo = $this->seoManager->getGeneralSeo();
         $template = $environment->load($template);
@@ -119,7 +117,7 @@ class SeoTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function getTitleForPageOrDefault(?AbstractPage $entity = null, $default = null)
+    public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null)
     {
         return $this->seoManager->getTitleForPageOrDefault($entity, $default);
     }
