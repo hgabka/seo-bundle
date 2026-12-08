@@ -50,7 +50,7 @@ class SeoTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param mixed  $currentNode The current node
+     * @param mixed $currentNode The current node
      */
     public function renderSeoMetadataFor(Environment $environment, object $entity, $currentNode = null, string $template = '@HgabkaSeo/SeoTwigExtension/metadata.html.twig'): string
     {

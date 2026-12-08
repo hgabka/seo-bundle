@@ -98,6 +98,8 @@ class OrderItem
 
     /**
      * REQUIRED!
+     *
+     * @param mixed $quantity
      */
     public function setQuantity($quantity): static
     {
