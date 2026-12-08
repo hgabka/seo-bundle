@@ -52,7 +52,7 @@ class Order
      *
      * @return $this
      */
-    public function setTransactionID($id): static
+    public function setTransactionID(?string $id): static
     {
         $this->transactionID = $id;
 
@@ -69,7 +69,7 @@ class Order
      *
      * @return $this
      */
-    public function setStoreName($name): static
+    public function setStoreName(string $name): static
     {
         $this->storeName = $name;
 
@@ -124,7 +124,7 @@ class Order
      *
      * @return $this
      */
-    public function setCity($city): static
+    public function setCity(string $city): static
     {
         $this->city = $city;
 
@@ -141,7 +141,7 @@ class Order
      *
      * @return $this
      */
-    public function setStateOrProvince($stateOrProvince): static
+    public function setStateOrProvince(string $stateOrProvince): static
     {
         $this->stateOrProvince = $stateOrProvince;
 
@@ -158,7 +158,7 @@ class Order
      *
      * @return $this
      */
-    public function setCountry($country): static
+    public function setCountry(string $country): static
     {
         $this->country = $country;
 
@@ -177,7 +177,7 @@ class Order
      *
      * @return int|string
      */
-    private function accumulatePropertyOnOrderItems($property): string|int|float
+    private function accumulatePropertyOnOrderItems(string $property): string|int|float
     {
         if (0 === count($this->orderItems)) {
             return '';

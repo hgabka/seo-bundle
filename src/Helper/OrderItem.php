@@ -42,7 +42,7 @@ class OrderItem
      *
      * @return $this
      */
-    public function setSKU($sku): static
+    public function setSKU(?string $sku): static
     {
         $this->sku = $sku;
 
@@ -59,7 +59,7 @@ class OrderItem
      *
      * @return $this
      */
-    public function setName($name): static
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -76,7 +76,7 @@ class OrderItem
      *
      * @return $this
      */
-    public function setCategoryOrVariation($catOrVar): static
+    public function setCategoryOrVariation(string $catOrVar): static
     {
         $this->categoryOrVariation = $catOrVar;
 
@@ -113,7 +113,6 @@ class OrderItem
     /**
      * REQUIRED!
      *
-     * @param mixed $quantity
      *
      * @return $this
      */
@@ -143,8 +142,6 @@ class OrderItem
     }
 
     /**
-     * @param mixed $taxes
-     *
      * @return $this
      */
     public function setTaxes($taxes): static
