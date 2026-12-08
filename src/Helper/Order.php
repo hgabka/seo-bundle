@@ -30,7 +30,7 @@ class Order
      */
     protected string $storeName = '';
 
-    protected $shippingTotal = '';
+    protected float|string $shippingTotal = '';
 
     /**
      * @var string city the order was shipped to
@@ -59,10 +59,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getTransactionID()
+    public function getTransactionID(): ?string
     {
         return $this->transactionID;
     }
@@ -79,10 +76,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreName()
+    public function getStoreName(): string
     {
         return $this->storeName;
     }
@@ -137,10 +131,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCity()
+    public function getCity(): string
     {
         return $this->city;
     }
@@ -157,10 +148,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getStateOrProvince()
+    public function getStateOrProvince(): string
     {
         return $this->stateOrProvince;
     }
@@ -177,10 +165,7 @@ class Order
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCountry()
+    public function getCountry(): string
     {
         return $this->country;
     }
@@ -192,7 +177,7 @@ class Order
      *
      * @return int|string
      */
-    private function accumulatePropertyOnOrderItems($property)
+    private function accumulatePropertyOnOrderItems($property): string|int|float
     {
         if (0 === count($this->orderItems)) {
             return '';

@@ -25,17 +25,17 @@ class OrderItem
     /**
      * @var number REQUIRED! The price of a single unity
      */
-    protected $unitPrice;
+    protected int|float|null $unitPrice = null;
 
     /**
      * @var number REQUIRED! The quantity in which the item was ordered
      */
-    protected $quantity = 1;
+    protected int|float $quantity = 1;
 
     /**
      * @var number The amount of taxes. Not a percentage value but the actual value. In total. Not for a single item.
      */
-    protected $taxes;
+    protected int|float|null $taxes = null;
 
     /**
      * @param $sku string
@@ -49,10 +49,7 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getSKU()
+    public function getSKU(): ?string
     {
         return $this->sku;
     }
@@ -69,10 +66,7 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -89,10 +83,7 @@ class OrderItem
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCategoryOrVariation()
+    public function getCategoryOrVariation(): string
     {
         return $this->categoryOrVariation;
     }
@@ -146,7 +137,7 @@ class OrderItem
      *
      * @return number
      */
-    public function getValue()
+    public function getValue(): int|float
     {
         return $this->unitPrice * $this->quantity;
     }

@@ -17,7 +17,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
 {
     protected string $accountVarName = 'account_id';
 
-    protected $accountId;
+    protected ?string $accountId = null;
 
     protected ?OrderPreparer $orderPreparer = null;
 

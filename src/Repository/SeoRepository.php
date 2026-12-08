@@ -37,7 +37,7 @@ class SeoRepository extends ServiceEntityRepository
      *
      * @return Seo
      */
-    public function findOrCreateFor($entity)
+    public function findOrCreateFor($entity): object
     {
         $seo = $this->findFor($entity);
 
