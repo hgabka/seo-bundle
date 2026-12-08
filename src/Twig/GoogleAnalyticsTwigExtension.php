@@ -115,7 +115,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * @param array  &$arr   This is modified in place
      * @param string $option the key in the $arr array
-     * @param mixed  $value  the new value if the option wasn't set already
+     * @param null|string $value  the new value if the option wasn't set already
      */
     private function setOptionIfNotSet(array &$arr, string $option, ?string $value): void
     {

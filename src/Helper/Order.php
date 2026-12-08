@@ -16,7 +16,7 @@ use function count;
 class Order
 {
     /**
-     * @var array(of OrderItem) An array of OrderItem objects
+     * @var list<OrderItem> An array of OrderItem objects
      */
     public $orderItems = [];
 
