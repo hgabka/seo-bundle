@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SettingsController extends AbstractController
 {
@@ -18,7 +19,7 @@ class SettingsController extends AbstractController
         '/',
         name: 'HgabkaSeoBundle_settings_robots'
     )]
-    public function robotsSettingsAction(Request $request, ManagerRegistry $doctrine): Response
+    public function robotsSettingsAction(Request $request, ManagerRegistry $doctrine, TranslatorInterface $translator): Response
     {
         $this->denyAccessUnlessGranted('ROLE_SUPER_ADMIN');
 
@@ -53,7 +54,7 @@ class SettingsController extends AbstractController
         if (!$isSaved) {
             $this->addFlash(
                 FlashTypes::WARNING,
-                $this->get('translator')->trans('seo.robots.warning')
+                $translator->trans('seo.robots.warning')
             );
         }
 

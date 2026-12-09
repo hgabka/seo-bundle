@@ -5,6 +5,7 @@ namespace Hgabka\SeoBundle\Repository;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Seo;
+use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
 use SortDirection;
 
@@ -22,22 +23,13 @@ class SeoRepository extends ServiceEntityRepository
 
     /**
      * Find the seo information for the given entity.
-     *
-     * @param mixed $entity
-     *
-     * @return Seo
      */
-    public function findFor($entity): ?object
+    public function findFor(EntityInterface $entity): ?Seo
     {
         return $this->findOneBy(['refId' => $entity->getId(), 'refEntityName' => ClassLookup::getClass($entity)]);
     }
 
-    /**
-     * @param AbstractEntity $entity
-     *
-     * @return Seo
-     */
-    public function findOrCreateFor($entity): object
+    public function findOrCreateFor(EntityInterface $entity): Seo
     {
         $seo = $this->findFor($entity);
 

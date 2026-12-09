@@ -4,6 +4,7 @@ namespace Hgabka\SeoBundle\EventListener;
 
 use Doctrine\ORM\EntityManager;
 use Hgabka\SeoBundle\Entity\Seo;
+use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 use Hgabka\UtilsBundle\Helper\CloneHelper;
 
@@ -23,17 +24,17 @@ readonly class CloneListener
     {
         $originalEntity = $event->getEntity();
 
-        if (method_exists($originalEntity, 'getId')) {
+        // Seo itself is not an EntityInterface: cloning a seo (below) fires this event again for the seo, which has no seo
+        if ($originalEntity instanceof EntityInterface) {
             // @var Seo $seo
             $seo = $this->em->getRepository(Seo::class)->findFor($originalEntity);
 
             if (null !== $seo) {
-                // @var Seo $clonedSeo
                 $clonedSeo = $this->cloneHelper->deepCloneAndSave($seo);
                 $clonedSeo->setRef($event->getClonedEntity());
 
                 $this->em->persist($clonedSeo);
-                $this->em->flush($clonedSeo);
+                $this->em->flush();
             }
         }
     }

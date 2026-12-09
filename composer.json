@@ -73,9 +73,9 @@
     ],
     "require": {
         "php": "^8.4",
-        "hgabka/utils-bundle": "^8.9",
+        "hgabka/utils-bundle": "^8.9.4",
         "symfony/framework-bundle": "^7.0|^8.0",
-        "hgabka/media-bundle": "^8.9"
+        "hgabka/media-bundle": "^8.9.4"
     },
     "autoload": {
         "psr-4": {
