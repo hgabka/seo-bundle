@@ -4,6 +4,7 @@ namespace Hgabka\SeoBundle\Admin;
 
 use Hgabka\MediaBundle\Form\Type\MediaType;
 use Hgabka\NodeBundle\Form\Type\URLChooserType;
+use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\SeoBundle\Form\SeoType;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Form\FormMapper;
@@ -12,6 +13,9 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
+/**
+ * @extends AbstractAdmin<Seo>
+ */
 class SeoAdmin extends AbstractAdmin
 {
     public function generateBaseRoutePattern(bool $isChildAdmin = false): string
@@ -40,9 +44,7 @@ class SeoAdmin extends AbstractAdmin
 
     protected function configureActionButtons(array $buttonList, string $action, ?object $object = null): array
     {
-        $list = parent::configureActionButtons($buttonList, $action, $object);
-
-        return array_intersect_key($list, ['list' => null]);
+        return array_intersect_key(parent::configureActionButtons($buttonList, $action, $object), ['list' => null]);
     }
 
     protected function configureFormFields(FormMapper $form): void
@@ -81,21 +83,12 @@ class SeoAdmin extends AbstractAdmin
         $form->get('metaRobots')
                 ->addModelTransformer(new CallbackTransformer(
                     static function ($original) {
-                        // string to array
-                        $array = empty($original) ? [] : explode(',', $original);
-
-                        // trim all the values
-                        $array = array_map('trim', $array);
-
-                        return $array;
+                        // string to array, trim all the values
+                        return array_map('trim', empty($original) ? [] : explode(',', $original));
                     },
                     static function ($submitted) {
-                        // trim all the values
-                        $value = array_map('trim', $submitted);
-                        // join together
-                        $string = implode(',', $value);
-
-                        return $string;
+                        // trim all the values and join them together
+                        return implode(',', array_map('trim', $submitted));
                     }
                 ));
         $form->add('extraMetadata', TextareaType::class, [

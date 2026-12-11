@@ -35,7 +35,7 @@ class RobotsControllerTest extends TestCase
 
     public function testStoredRobotsTxtWins(): void
     {
-        $response = $this->controller()->indexAction(Request::create('/robots.txt'), $this->doctrine((new Robots())->setRobotsTxt("User-agent: Googlebot\nDisallow: /private")));
+        $response = $this->controller()->indexAction(Request::create('/robots.txt'), $this->doctrine(new Robots()->setRobotsTxt("User-agent: Googlebot\nDisallow: /private")));
 
         $this->assertSame("User-agent: Googlebot\nDisallow: /private", $response->getContent());
         $this->assertSame('text/plain', $response->headers->get('Content-type'));
@@ -51,7 +51,7 @@ class RobotsControllerTest extends TestCase
 
     public function testEmptyStoredValueFallsBackToDefault(): void
     {
-        $response = $this->controller()->indexAction(Request::create('/robots.txt'), $this->doctrine((new Robots())->setRobotsTxt('')));
+        $response = $this->controller()->indexAction(Request::create('/robots.txt'), $this->doctrine(new Robots()->setRobotsTxt('')));
 
         $this->assertSame("User-agent: *\nDisallow:", $response->getContent());
     }

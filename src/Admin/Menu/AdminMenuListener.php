@@ -27,7 +27,7 @@ readonly class AdminMenuListener
             if ($this->seoAdmin->hasAccess('create')) {
                 $url = $this->seoAdmin->generateMenuUrl('create');
 
-                $searchCh = $group->addChild('hg_seo.admin.label.seo', [
+                $group->addChild('hg_seo.admin.label.seo', [
                     'label' => 'hg_seo.admin.label.seo',
                     'route' => $url['route'],
                 ])
@@ -37,7 +37,7 @@ readonly class AdminMenuListener
             if ($this->robotsAdmin->hasAccess('create')) {
                 $url = $this->robotsAdmin->generateMenuUrl('create');
 
-                $searchCh = $group->addChild('hg_seo.admin.label.robots', [
+                $group->addChild('hg_seo.admin.label.robots', [
                     'label' => 'hg_seo.admin.label.robots',
                     'route' => $url['route'],
                 ])

@@ -13,7 +13,7 @@ class ExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new HgabkaSeoExtension())->load([], $container);
+        new HgabkaSeoExtension()->load([], $container);
 
         $this->assertTrue($container->hasDefinition(SeoManager::class));
         $this->assertSame('', $container->getParameter('google.analytics.account_id'));
@@ -26,7 +26,7 @@ class ExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new HgabkaSeoExtension())->prepend($container);
+        new HgabkaSeoExtension()->prepend($container);
 
         $config = $container->getExtensionConfig('liip_imagine');
         $this->assertNotEmpty($config);

@@ -17,7 +17,7 @@ class CloneListenerTest extends TestCase
     {
         $page = new TestPage(5, 'Original');
         $copy = new TestPage(6, 'Copy');
-        $seo = (new Seo())->setMetaTitle('Title');
+        $seo = new Seo()->setMetaTitle('Title');
         $clonedSeo = new Seo();
 
         $repository = $this->createMock(SeoRepository::class);
@@ -28,7 +28,7 @@ class CloneListenerTest extends TestCase
         $cloneHelper = $this->createMock(CloneHelper::class);
         $cloneHelper->expects($this->once())->method('deepCloneAndSave')->with($seo)->willReturn($clonedSeo);
 
-        (new CloneListener($em, $cloneHelper))->postDeepCloneAndSave(new DeepCloneAndSaveEvent($page, $copy));
+        new CloneListener($em, $cloneHelper)->postDeepCloneAndSave(new DeepCloneAndSaveEvent($page, $copy));
 
         $this->assertSame(6, $clonedSeo->getRefId());
     }
@@ -41,7 +41,7 @@ class CloneListenerTest extends TestCase
         $cloneHelper = $this->createMock(CloneHelper::class);
         $cloneHelper->expects($this->never())->method('deepCloneAndSave');
 
-        (new CloneListener($em, $cloneHelper))->postDeepCloneAndSave(new DeepCloneAndSaveEvent(new Seo(), new Seo()));
+        new CloneListener($em, $cloneHelper)->postDeepCloneAndSave(new DeepCloneAndSaveEvent(new Seo(), new Seo()));
     }
 
     public function testAPageWithoutSeoIsLeftAlone(): void
@@ -54,6 +54,6 @@ class CloneListenerTest extends TestCase
         $cloneHelper = $this->createMock(CloneHelper::class);
         $cloneHelper->expects($this->never())->method('deepCloneAndSave');
 
-        (new CloneListener($em, $cloneHelper))->postDeepCloneAndSave(new DeepCloneAndSaveEvent(new TestPage(5, 'A'), new TestPage(6, 'B')));
+        new CloneListener($em, $cloneHelper)->postDeepCloneAndSave(new DeepCloneAndSaveEvent(new TestPage(5, 'A'), new TestPage(6, 'B')));
     }
 }

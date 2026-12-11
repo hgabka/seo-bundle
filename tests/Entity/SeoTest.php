@@ -62,7 +62,7 @@ class SeoTest extends TestCase
     {
         $page = new TestPage(12);
 
-        $seo = (new Seo())->setRef($page);
+        $seo = new Seo()->setRef($page);
 
         $this->assertSame(12, $seo->getRefId());
         $this->assertSame(TestPage::class, $seo->getRefEntityName());

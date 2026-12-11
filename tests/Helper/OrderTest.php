@@ -12,7 +12,7 @@ class OrderTest extends TestCase
 {
     private function item(string $sku, float $price, float $quantity, float $taxes): OrderItem
     {
-        return (new OrderItem())->setSKU($sku)->setName('Item ' . $sku)->setCategoryOrVariation('Cat')->setUnitPrice($price)->setQuantity($quantity)->setTaxes($taxes);
+        return new OrderItem()->setSKU($sku)->setName('Item ' . $sku)->setCategoryOrVariation('Cat')->setUnitPrice($price)->setQuantity($quantity)->setTaxes($taxes);
     }
 
     public function testItemValueIsUnitPriceTimesQuantity(): void
@@ -22,7 +22,7 @@ class OrderTest extends TestCase
 
     public function testItemSettersCastNumbers(): void
     {
-        $item = (new OrderItem())->setUnitPrice('12.5')->setQuantity('3')->setTaxes('1.5');
+        $item = new OrderItem()->setUnitPrice('12.5')->setQuantity('3')->setTaxes('1.5');
 
         $this->assertSame(12.5, $item->getUnitPrice());
         $this->assertSame(3.0, $item->getQuantity());
@@ -49,7 +49,7 @@ class OrderTest extends TestCase
 
     public function testOrderAccessors(): void
     {
-        $order = (new Order())->setTransactionID('T1')->setStoreName('Shop')->setShippingTotal('5')->setCity('Budapest')->setStateOrProvince('BP')->setCountry('HU');
+        $order = new Order()->setTransactionID('T1')->setStoreName('Shop')->setShippingTotal('5')->setCity('Budapest')->setStateOrProvince('BP')->setCountry('HU');
 
         $this->assertSame(['T1', 'Shop', 5.0, 'Budapest', 'BP', 'HU'], [
             $order->getTransactionID(), $order->getStoreName(), $order->getShippingTotal(), $order->getCity(), $order->getStateOrProvince(), $order->getCountry(),
@@ -61,7 +61,7 @@ class OrderTest extends TestCase
         $order = new Order();
         $order->orderItems = [$this->item('A', 10, 1, 2), $this->item('B', 5, 1, 1), $this->item('A', 10, 3, 6)];
 
-        $prepared = (new OrderPreparer())->prepare($order);
+        $prepared = new OrderPreparer()->prepare($order);
 
         $this->assertSame($order, $prepared);
         $this->assertSame(['A', 'B'], array_keys($prepared->orderItems));
@@ -72,14 +72,14 @@ class OrderTest extends TestCase
 
     public function testConverterCopesWithAnOrderWithoutShippingAndItems(): void
     {
-        $converted = (new OrderConverter())->convert(new Order());
+        $converted = new OrderConverter()->convert(new Order());
 
         $this->assertSame(['0.00', '0.00', '0.00', []], [$converted['total'], $converted['taxes_total'], $converted['shipping_total'], $converted['order_items']]);
     }
 
     public function testConverterFormatsNumbersWithTwoDecimals(): void
     {
-        $order = (new Order())->setTransactionID('T1')->setStoreName('Shop')->setShippingTotal(5)->setCity('Budapest')->setCountry('HU');
+        $order = new Order()->setTransactionID('T1')->setStoreName('Shop')->setShippingTotal(5)->setCity('Budapest')->setCountry('HU');
         $order->orderItems[] = $this->item('A', 13.5, 20, 56.7);
 
         $this->assertSame(
@@ -103,7 +103,7 @@ class OrderTest extends TestCase
                     ],
                 ],
             ],
-            (new OrderConverter())->convert($order)
+            new OrderConverter()->convert($order)
         );
     }
 }

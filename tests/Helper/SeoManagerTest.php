@@ -44,7 +44,7 @@ class SeoManagerTest extends TestCase
         $repository->method('findOrCreateFor')->willReturnCallback(function ($entity): Seo {
             ++$this->findCalls;
 
-            return $this->pageSeo ?? (new Seo())->setRef($entity);
+            return $this->pageSeo ?? new Seo()->setRef($entity);
         });
 
         $metadata = $this->createStub(ClassMetadata::class);
@@ -62,8 +62,8 @@ class SeoManagerTest extends TestCase
 
     public function testSeoOfAPageInheritsEmptyFieldsFromTheGeneralSeo(): void
     {
-        $this->general = (new Seo())->setMetaTitle('General')->setMetaDescription('General description')->setMetaRobots('index');
-        $this->pageSeo = (new Seo())->setMetaDescription('Page description');
+        $this->general = new Seo()->setMetaTitle('General')->setMetaDescription('General description')->setMetaRobots('index');
+        $this->pageSeo = new Seo()->setMetaDescription('Page description');
 
         $seo = $this->manager()->getSeoFor(new TestPage(1, 'Page'));
 
@@ -74,7 +74,7 @@ class SeoManagerTest extends TestCase
 
     public function testGeneralImagesAreInheritedToo(): void
     {
-        $this->general = (new Seo())->setOgImage($og = new \Hgabka\MediaBundle\Entity\Media())->setTwitterImage($tw = new \Hgabka\MediaBundle\Entity\Media());
+        $this->general = new Seo()->setOgImage($og = new \Hgabka\MediaBundle\Entity\Media())->setTwitterImage($tw = new \Hgabka\MediaBundle\Entity\Media());
         $this->pageSeo = new Seo();
 
         $seo = $this->manager()->getSeoFor(new TestPage(1));
@@ -98,7 +98,7 @@ class SeoManagerTest extends TestCase
 
     public function testTitleForPrefersSeoTitleThenPageTitle(): void
     {
-        $this->pageSeo = (new Seo())->setMetaTitle('SEO title');
+        $this->pageSeo = new Seo()->setMetaTitle('SEO title');
         $this->assertSame('SEO title', $this->manager()->getTitleFor(new TestPage(1, 'Page title')));
 
         $this->pageSeo = new Seo();
@@ -109,7 +109,7 @@ class SeoManagerTest extends TestCase
 
     public function testWebsiteTitlePlaceholderIsExpanded(): void
     {
-        $this->pageSeo = (new Seo())->setMetaTitle('Contact | %websitetitle%');
+        $this->pageSeo = new Seo()->setMetaTitle('Contact | %websitetitle%');
 
         $this->assertSame('Contact | Acme', $this->manager('Acme')->getTitleFor(new TestPage(1)));
     }
@@ -118,7 +118,7 @@ class SeoManagerTest extends TestCase
     {
         $this->assertSame('', $this->manager()->getTitle());
 
-        $this->general = (new Seo())->setMetaTitle('%websitetitle% home');
+        $this->general = new Seo()->setMetaTitle('%websitetitle% home');
         $this->assertSame('My Site home', $this->manager()->getTitle());
     }
 
@@ -131,7 +131,7 @@ class SeoManagerTest extends TestCase
         $this->assertSame('Default', $manager->getTitleForPageOrDefault(new TestPage(1, 'Page'), 'Default'));
         $this->assertSame('Page', $manager->getTitleForPageOrDefault(new TestPage(2, 'Page')));
 
-        $this->pageSeo = (new Seo())->setMetaTitle('SEO');
+        $this->pageSeo = new Seo()->setMetaTitle('SEO');
         $this->assertSame('SEO', $this->manager()->getTitleForPageOrDefault(new TestPage(3, 'Page'), 'Default'));
     }
 

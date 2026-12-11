@@ -82,9 +82,9 @@ class OrderItem
     /**
      * REQUIRED!
      *
-     * @param $unitPrice number|string
+     * @param float|int|string $unitPrice
      */
-    public function setUnitPrice($unitPrice): static
+    public function setUnitPrice(float|int|string $unitPrice): static
     {
         $this->unitPrice = (float) $unitPrice;
 
@@ -121,7 +121,7 @@ class OrderItem
         return $this->unitPrice * $this->quantity;
     }
 
-    public function setTaxes($taxes): static
+    public function setTaxes(float|int|string $taxes): static
     {
         $this->taxes = (float) $taxes;
 

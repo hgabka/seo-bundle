@@ -2,10 +2,14 @@
 
 namespace Hgabka\SeoBundle\Admin;
 
+use Hgabka\SeoBundle\Entity\Robots;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 
+/**
+ * @extends AbstractAdmin<Robots>
+ */
 class RobotsAdmin extends AbstractAdmin
 {
     public function generateBaseRoutePattern(bool $isChildAdmin = false): string

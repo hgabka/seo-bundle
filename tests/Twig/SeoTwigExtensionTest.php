@@ -35,21 +35,21 @@ class SeoTwigExtensionTest extends TestCase
     {
         $page = new TestPage(1, 'Page');
         $manager = $this->createMock(SeoManager::class);
-        $manager->expects($this->once())->method('getSeoFor')->with($page)->willReturn((new Seo())->setMetaTitle('SEO'));
+        $manager->expects($this->once())->method('getSeoFor')->with($page)->willReturn(new Seo()->setMetaTitle('SEO'));
         $extension = new SeoTwigExtension($this->createStub(EntityManager::class), $manager);
 
         $this->assertSame('SEO|Page|N1', $extension->renderSeoMetadataFor($this->twig(), $page, 'N1', 'meta'));
         $manager2 = $this->createStub(SeoManager::class);
         $manager2->method('getSeoFor')->willReturn(new Seo());
-        $this->assertSame('|Page|no-node', (new SeoTwigExtension($this->createStub(EntityManager::class), $manager2))->renderSeoMetadataFor($this->twig(), $page, null, 'meta'));
+        $this->assertSame('|Page|no-node', new SeoTwigExtension($this->createStub(EntityManager::class), $manager2)->renderSeoMetadataFor($this->twig(), $page, null, 'meta'));
     }
 
     public function testRenderGeneralSeoMetadata(): void
     {
         $manager = $this->createStub(SeoManager::class);
-        $manager->method('getGeneralSeo')->willReturn((new Seo())->setMetaTitle('General'));
+        $manager->method('getGeneralSeo')->willReturn(new Seo()->setMetaTitle('General'));
 
-        $this->assertSame('General', (new SeoTwigExtension($this->createStub(EntityManager::class), $manager))->renderGeneralSeoMetadata($this->twig(), 'general'));
+        $this->assertSame('General', new SeoTwigExtension($this->createStub(EntityManager::class), $manager)->renderGeneralSeoMetadata($this->twig(), 'general'));
     }
 
     public function testHelpersDelegateToTheManager(): void
