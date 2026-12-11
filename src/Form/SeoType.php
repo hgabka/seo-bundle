@@ -60,20 +60,12 @@ class SeoType extends AbstractType
         $builder->get('metaRobots')
             ->addModelTransformer(new CallbackTransformer(
                 static function ($original) {
-                    // string to array
-                    $array = explode(',', $original ?? '');
-                    // trim all the values
-                    $array = array_map('trim', $array);
-
-                    return $array;
+                    // string to array, trim all the values
+                    return array_map('trim', explode(',', $original ?? ''));
                 },
                 static function ($submitted) {
-                    // trim all the values
-                    $value = array_map('trim', $submitted);
-                    // join together
-                    $string = implode(',', $value);
-
-                    return $string;
+                    // trim all the values and join them together
+                    return implode(',', array_map('trim', $submitted));
                 }
             ));
         $builder->add('extraMetadata', TextareaType::class, [

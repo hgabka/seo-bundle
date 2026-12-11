@@ -26,7 +26,7 @@ class GoogleAnalyticsTwigExtensionTest extends TestCase
 
     public function testFunctionsAreRegistered(): void
     {
-        $names = array_map(static fn ($f) => $f->getName(), (new GoogleAnalyticsTwigExtension())->getFunctions());
+        $names = array_map(static fn ($f) => $f->getName(), new GoogleAnalyticsTwigExtension()->getFunctions());
 
         $this->assertSame(['google_analytics_initialize', 'google_analytics_track_order'], $names);
     }
@@ -59,7 +59,7 @@ class GoogleAnalyticsTwigExtensionTest extends TestCase
         $this->expectException(RuntimeError::class);
         $this->expectExceptionMessage('google_analytics_initialize');
 
-        (new GoogleAnalyticsTwigExtension())->renderInitialize($this->twig());
+        new GoogleAnalyticsTwigExtension()->renderInitialize($this->twig());
     }
 
     public function testAnEmptyConfiguredAccountIsNoAccount(): void
@@ -74,7 +74,7 @@ class GoogleAnalyticsTwigExtensionTest extends TestCase
 
     public function testTheAccountCanComeFromTheOptionsAlone(): void
     {
-        $html = (new GoogleAnalyticsTwigExtension())->renderInitialize($this->twig(), ['account_id' => 'UA-5-5']);
+        $html = new GoogleAnalyticsTwigExtension()->renderInitialize($this->twig(), ['account_id' => 'UA-5-5']);
 
         $this->assertStringContainsString("'UA-5-5'", $html);
     }
@@ -85,9 +85,9 @@ class GoogleAnalyticsTwigExtensionTest extends TestCase
         $extension->setAccountID('UA-1-1');
         $extension->setOrderPreparer(new OrderPreparer());
         $extension->setOrderConverter(new OrderConverter());
-        $order = (new Order())->setTransactionID('T1')->setStoreName('Shop');
-        $order->orderItems[] = (new OrderItem())->setSKU('A')->setName('Item')->setUnitPrice(10)->setQuantity(1)->setTaxes(2);
-        $order->orderItems[] = (new OrderItem())->setSKU('A')->setName('Item')->setUnitPrice(10)->setQuantity(2)->setTaxes(4);
+        $order = new Order()->setTransactionID('T1')->setStoreName('Shop');
+        $order->orderItems[] = new OrderItem()->setSKU('A')->setName('Item')->setUnitPrice(10)->setQuantity(1)->setTaxes(2);
+        $order->orderItems[] = new OrderItem()->setSKU('A')->setName('Item')->setUnitPrice(10)->setQuantity(2)->setTaxes(4);
 
         $html = $extension->renderECommerceTracking($this->twig(), $order);
 

@@ -354,7 +354,12 @@ class Seo
 
     public function getRef(EntityManager $em): ?object
     {
-        return $em->getRepository($this->getRefEntityName())->find($this->getRefId());
+        $class = $this->getRefEntityName();
+        if (null === $class || !class_exists($class)) {
+            return null;
+        }
+
+        return $em->getRepository($class)->find($this->getRefId());
     }
 
     public function getDefaultAdminType(): string

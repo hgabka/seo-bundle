@@ -26,7 +26,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * Returns a list of functions to add to the existing list.
      *
-     * @return array An array of functions
+     * @return list<TwigFunction> An array of functions
      */
     public function getFunctions(): array
     {
@@ -67,7 +67,7 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      *
      * If the options are not set it'll try and load the account ID from your parameters (google.analytics.account_id)
      *
-     * @param null|array $options Example: {account_id: 'UA-XXXXX-Y'}
+     * @param null|array<string, mixed> $options Example: {account_id: 'UA-XXXXX-Y'}
      *
      * @throws RuntimeError when the Google Analytics ID is nowhere to be found
      *
@@ -112,9 +112,9 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * Prefer the given option if already set. Otherwise set the value given.
      *
-     * @param array       &$arr   This is modified in place
-     * @param string      $option the key in the $arr array
-     * @param null|string $value  the new value if the option wasn't set already
+     * @param array<string, mixed> &$arr   This is modified in place
+     * @param string               $option the key in the $arr array
+     * @param null|string          $value  the new value if the option wasn't set already
      */
     private function setOptionIfNotSet(array &$arr, string $option, ?string $value): void
     {
@@ -126,8 +126,8 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     /**
      * Check if an option is set.
      *
-     * @param array  $arr    the array to check
-     * @param string $option the key in the $arr array
+     * @param array<string, mixed> $arr    the array to check
+     * @param string               $option the key in the $arr array
      */
     private function isOptionSet(array $arr, string $option): bool
     {

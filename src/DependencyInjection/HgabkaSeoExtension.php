@@ -2,6 +2,7 @@
 
 namespace Hgabka\SeoBundle\DependencyInjection;
 
+use RuntimeException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -29,9 +30,17 @@ class HgabkaSeoExtension extends Extension implements PrependExtensionInterface
         $loader->load('parameters.yaml');
     }
 
+    /**
+     * @throws RuntimeException when the bundled imagine filter configuration cannot be read
+     */
     public function prepend(ContainerBuilder $container): void
     {
-        $liipConfig = Yaml::parse(file_get_contents(__DIR__ . '/../Resources/config/imagine_filters.yaml'));
+        $filtersFile = __DIR__ . '/../Resources/config/imagine_filters.yaml';
+        $filtersYaml = file_get_contents($filtersFile);
+        if (false === $filtersYaml) {
+            throw new RuntimeException(sprintf('The imagine filter configuration "%s" cannot be read.', $filtersFile));
+        }
+        $liipConfig = Yaml::parse($filtersYaml);
         $container->prependExtensionConfig('liip_imagine', $liipConfig['liip_imagine']);
 
         $configs = $container->getExtensionConfig($this->getAlias());

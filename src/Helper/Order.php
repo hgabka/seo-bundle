@@ -16,7 +16,7 @@ use function count;
 class Order
 {
     /**
-     * @var list<OrderItem> An array of OrderItem objects
+     * @var array<int|string, OrderItem> An array of OrderItem objects (the prepared order is keyed by the SKU)
      */
     public $orderItems = [];
 
@@ -96,9 +96,9 @@ class Order
     }
 
     /**
-     * @param $total string|number
+     * @param float|int|string $total
      */
-    public function setShippingTotal($total): static
+    public function setShippingTotal(float|int|string $total): static
     {
         $this->shippingTotal = (float) $total;
 

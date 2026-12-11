@@ -22,7 +22,7 @@ class SeoTwigExtension extends AbstractExtension
     /**
      * Returns a list of functions to add to the existing list.
      *
-     * @return array An array of functions
+     * @return list<TwigFunction> An array of functions
      */
     public function getFunctions(): array
     {
@@ -77,6 +77,9 @@ class SeoTwigExtension extends AbstractExtension
         );
     }
 
+    /**
+     * @return null|array{width: int, height: int}
+     */
     public function getImageDimensions(string $src): ?array
     {
         return $this->seoManager->getImageDimensions($src);

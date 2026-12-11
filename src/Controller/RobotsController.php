@@ -19,14 +19,15 @@ class RobotsController extends AbstractController
     public function indexAction(Request $request, ManagerRegistry $doctrine): Response
     {
         $entity = $doctrine->getRepository(Robots::class)->findOneBy([]);
-        $robots = $this->getParameter('robots_default');
+        $default = $this->getParameter('robots_default');
+        $robots = is_string($default) ? $default : '';
 
         if ($entity && $entity->getRobotsTxt()) {
             $robots = $entity->getRobotsTxt();
         } else {
             $file = $request->getBasePath() . 'robots.txt';
             if (file_exists($file)) {
-                $robots = file_get_contents($file);
+                $robots = file_get_contents($file) ?: $robots;
             }
         }
 

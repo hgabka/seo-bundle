@@ -26,7 +26,8 @@ class SettingsController extends AbstractController
         $em = $doctrine->getManager();
         $repo = $doctrine->getRepository(Robots::class);
         $robot = $repo->findOneBy([]);
-        $default = $this->getParameter('robots_default');
+        $robotsDefault = $this->getParameter('robots_default');
+        $default = is_string($robotsDefault) ? $robotsDefault : null;
         $isSaved = true;
 
         if (!$robot) {

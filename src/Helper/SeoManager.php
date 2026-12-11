@@ -37,6 +37,7 @@ class SeoManager
      * Saves querying the db multiple times, if you happen to use any of the defined
      * functions more than once in your templates.
      */
+    /** @var array<string, mixed> */
     private array $seoCache = [];
 
     /**
@@ -148,6 +149,9 @@ class SeoManager
         return false;
     }
 
+    /**
+     * @return null|array{width: int, height: int}
+     */
     public function getImageDimensions(string $src): ?array
     {
         // Same-host URLs are always expected to resolve to a local file (they come from asset()).
@@ -171,6 +175,9 @@ class SeoManager
         return ['width' => $dimensions[0], 'height' => $dimensions[1]];
     }
 
+    /**
+     * @param array<mixed> $values
+     */
     protected function getPreferredValue(array $values): string
     {
         foreach ($values as $v) {

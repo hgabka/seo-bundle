@@ -31,7 +31,11 @@ readonly class CloneListener
 
             if (null !== $seo) {
                 $clonedSeo = $this->cloneHelper->deepCloneAndSave($seo);
-                $clonedSeo->setRef($event->getClonedEntity());
+                $clonedEntity = $event->getClonedEntity();
+                if (!$clonedSeo instanceof Seo || !$clonedEntity instanceof EntityInterface) {
+                    return;
+                }
+                $clonedSeo->setRef($clonedEntity);
 
                 $this->em->persist($clonedSeo);
                 $this->em->flush();
