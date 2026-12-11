@@ -156,3 +156,7 @@ MIT, lásd: [LICENSE](LICENSE).
 
 - Javítás: egy SEO adattal rendelkező oldal duplikálása 500-as hibát adott (a `CloneListener` a most klónozott `Seo`-t is megkereste, a `SeoRepository::findFor()` viszont `EntityInterface`-t vár). Mostantól csak `EntityInterface` entitásokhoz keres SEO adatot.
 - Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.
+
+## 8.10.0
+
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractSingletonAdminController` a duplikált admin controllerek helyett.
