@@ -2,6 +2,7 @@
 
 namespace Hgabka\SeoBundle\Tests\Helper;
 
+use Hgabka\MediaBundle\Entity\Media;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Hgabka\SeoBundle\Entity\Seo;
@@ -74,7 +75,7 @@ class SeoManagerTest extends TestCase
 
     public function testGeneralImagesAreInheritedToo(): void
     {
-        $this->general = new Seo()->setOgImage($og = new \Hgabka\MediaBundle\Entity\Media())->setTwitterImage($tw = new \Hgabka\MediaBundle\Entity\Media());
+        $this->general = new Seo()->setOgImage($og = new Media())->setTwitterImage($tw = new Media());
         $this->pageSeo = new Seo();
 
         $seo = $this->manager()->getSeoFor(new TestPage(1));

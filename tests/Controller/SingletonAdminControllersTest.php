@@ -2,6 +2,9 @@
 
 namespace Hgabka\SeoBundle\Tests\Controller;
 
+use Doctrine\ORM\EntityRepository;
+use ReflectionProperty;
+use UnitEnum;
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Controller\RobotsAdminController;
 use Hgabka\SeoBundle\Controller\SeoAdminController;
@@ -43,7 +46,7 @@ class SingletonAdminControllersTest extends TestCase
     /**
      * @param list<object> $fields
      */
-    private function admin(object $subjectToUpdate = null, array $fields = ['field'], bool $valid = true, bool $submitted = false): AdminInterface
+    private function admin(?object $subjectToUpdate = null, array $fields = ['field'], bool $valid = true, bool $submitted = false): AdminInterface
     {
         $form = $this->createStub(FormInterface::class);
         $form->method('all')->willReturn($fields);
@@ -76,14 +79,14 @@ class SingletonAdminControllersTest extends TestCase
         $container = new Container();
         $container->set('translator', $translator);
         $controller->setContainer($container);
-        new \ReflectionProperty(CRUDController::class, 'admin')->setValue($controller, $admin);
+        new ReflectionProperty(CRUDController::class, 'admin')->setValue($controller, $admin);
         $controller->setDoctrine($doctrine);
         $controller->setTranslator($translator);
     }
 
     private function robotsController(?Robots $stored, AdminInterface $admin): RobotsAdminController
     {
-        $repository = $this->createStub(\Doctrine\ORM\EntityRepository::class);
+        $repository = $this->createStub(EntityRepository::class);
         $repository->method('findOneBy')->willReturn($stored);
         $doctrine = $this->createStub(ManagerRegistry::class);
         $doctrine->method('getRepository')->willReturn($repository);
@@ -238,7 +241,7 @@ trait ControllerDoubles
         return 'base.html.twig';
     }
 
-    protected function getParameter(string $name): array|bool|string|int|float|\UnitEnum|null
+    protected function getParameter(string $name): array|bool|string|int|float|UnitEnum|null
     {
         return 'User-agent: *';
     }
