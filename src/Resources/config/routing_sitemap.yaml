@@ -1,0 +1,15 @@
+# Opt-in: import it without a prefix (and without a locale prefix) if the project has no sitemap of its own
+hgabka_seo_sitemap:
+    path: /sitemap.xml
+    controller: Hgabka\SeoBundle\Controller\SitemapController::index
+    defaults: { _format: xml }
+    options: { i18n: false }
+    methods: [GET]
+
+hgabka_seo_sitemap_part:
+    path: /sitemap-{name}-{page}.xml
+    controller: Hgabka\SeoBundle\Controller\SitemapController::part
+    defaults: { _format: xml }
+    requirements: { name: '[a-z0-9_]+', page: '\d+' }
+    options: { i18n: false }
+    methods: [GET]
