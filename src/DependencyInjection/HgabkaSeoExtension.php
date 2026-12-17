@@ -2,6 +2,8 @@
 
 namespace Hgabka\SeoBundle\DependencyInjection;
 
+use Hgabka\SeoBundle\Sitemap\CmsSitemapProvider;
+use Hgabka\SeoBundle\Sitemap\SitemapProviderInterface;
 use RuntimeException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -28,6 +30,16 @@ class HgabkaSeoExtension extends Extension implements PrependExtensionInterface
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');
         $loader->load('parameters.yaml');
+
+        $container->registerForAutoconfiguration(SitemapProviderInterface::class)->addTag('hgabka_seo.sitemap_provider');
+
+        // the pages of the CMS, if there is one
+        $bundles = $container->hasParameter('kernel.bundles') ? (array) $container->getParameter('kernel.bundles') : [];
+        if (isset($bundles['HgabkaNodeBundle'])) {
+            $container->register(CmsSitemapProvider::class)
+                ->setAutowired(true)
+                ->addTag('hgabka_seo.sitemap_provider');
+        }
     }
 
     /**

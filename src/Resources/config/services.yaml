@@ -82,3 +82,13 @@ services:
     Hgabka\SeoBundle\Controller\Admin\SettingsController:
         autoconfigure: true
         autowire: true
+
+    Hgabka\SeoBundle\Sitemap\SitemapBuilder:
+        arguments:
+            - !tagged_iterator hgabka_seo.sitemap_provider
+            - '%defaultlocale%'
+
+    Hgabka\SeoBundle\Controller\SitemapController:
+        arguments: ['@Hgabka\SeoBundle\Sitemap\SitemapBuilder', '@router']
+        public: true
+        tags: [controller.service_arguments]

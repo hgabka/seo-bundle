@@ -160,3 +160,10 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.10.0
 
 - Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractSingletonAdminController` a duplikált admin controllerek helyett.
+
+## 8.11.0
+
+- Új: sitemap. Bekapcsolás: `resource: '@HgabkaSeoBundle/Resources/config/routing_sitemap.yaml'` (`/sitemap.xml`; prefix és nyelvi előtag nélkül). A CMS oldalak (node-bundle) maguktól benne vannak, hreflang párokkal.
+- Más tartalom (termék, kategória) egy `Hgabka\SeoBundle\Sitemap\SitemapProviderInterface`-t megvalósító szolgáltatással kerül be, tartalomtípusonként eggyel; regisztrálni nem kell (autoconfigure). A `getUrls()` `SitemapUrl` objektumokat ad (nyelv => URL, módosítás ideje), nagy mennyiségnél generátorral.
+- 50 000 bejegyzés fölött a `/sitemap.xml` sitemap index lesz, forrásonként lapozott fájlokkal (`/sitemap-{név}-{oldal}.xml`).
+- HTTP cache mellett a saját entitásokat fel kell venni a `hgabka_http_cache.purge_on_change` listába.
