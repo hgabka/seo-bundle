@@ -167,3 +167,7 @@ MIT, lásd: [LICENSE](LICENSE).
 - Más tartalom (termék, kategória) egy `Hgabka\SeoBundle\Sitemap\SitemapProviderInterface`-t megvalósító szolgáltatással kerül be, tartalomtípusonként eggyel; regisztrálni nem kell (autoconfigure). A `getUrls()` `SitemapUrl` objektumokat ad (nyelv => URL, módosítás ideje), nagy mennyiségnél generátorral.
 - 50 000 bejegyzés fölött a `/sitemap.xml` sitemap index lesz, forrásonként lapozott fájlokkal (`/sitemap-{név}-{oldal}.xml`).
 - HTTP cache mellett a saját entitásokat fel kell venni a `hgabka_http_cache.purge_on_change` listába.
+
+## 8.11.1
+
+- A `CmsSitemapProvider` mindig igaz `instanceof` ellenőrzése kikerült (a repository osztályát a leképezés adja).
