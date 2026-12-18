@@ -7,9 +7,7 @@ use Hgabka\NodeBundle\Entity\AbstractFolderPage;
 use Hgabka\NodeBundle\Entity\NodeTranslation;
 use Hgabka\NodeBundle\Entity\Pages\LinkPage;
 use Hgabka\NodeBundle\Helper\NodeManager;
-use Hgabka\NodeBundle\Repository\NodeTranslationRepository;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionMap;
-use LogicException;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
@@ -31,11 +29,7 @@ final readonly class CmsSitemapProvider implements SitemapProviderInterface
 
     public function getUrls(): iterable
     {
-        $repository = $this->em->getRepository(NodeTranslation::class);
-        if (!$repository instanceof NodeTranslationRepository) {
-            throw new LogicException('The sitemap of the pages needs the NodeTranslationRepository.');
-        }
-        $translations = $repository->getOnlineNodeTranslationsQueryBuilder()->getQuery()->getResult();
+        $translations = $this->em->getRepository(NodeTranslation::class)->getOnlineNodeTranslationsQueryBuilder()->getQuery()->getResult();
 
         $pages = [];
         foreach ($translations as $translation) {
