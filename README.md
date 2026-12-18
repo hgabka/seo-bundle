@@ -171,3 +171,7 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.11.1
 
 - A `CmsSitemapProvider` mindig igaz `instanceof` ellenőrzése kikerült (a repository osztályát a leképezés adja).
+
+## 8.12.0
+
+- Új: `DiscardDraftListener`: ha a `node-bundle` (8.15-től) elvet egy piszkozatot, törli az oldal SEO adatát.
