@@ -40,6 +40,12 @@ services:
         tags:
             - { name: kernel.event_listener, event: hgabka_node.adaptForm, method: adaptForm }
 
+    hgabka_seo.discard_draft.listener:
+        class: Hgabka\SeoBundle\EventListener\DiscardDraftListener
+        arguments: ['@doctrine.orm.entity_manager']
+        tags:
+            - { name: kernel.event_listener, event: hgabka_node.discardDraft, method: onDiscardDraft }
+
     hgabka_seo.clone.listener:
         class: Hgabka\SeoBundle\EventListener\CloneListener
         arguments: ['@doctrine.orm.entity_manager', '@hgabka_utils.clone.helper']
