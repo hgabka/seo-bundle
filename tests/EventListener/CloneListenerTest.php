@@ -23,7 +23,7 @@ class CloneListenerTest extends TestCase
         $repository = $this->createMock(SeoRepository::class);
         $repository->expects($this->once())->method('findFor')->with($page)->willReturn($seo);
         $em = $this->createMock(EntityManager::class);
-        $em->method('getRepository')->with(Seo::class)->willReturn($repository);
+        $em->expects($this->atLeastOnce())->method('getRepository')->with(Seo::class)->willReturn($repository);
         $em->expects($this->once())->method('persist')->with($clonedSeo);
         $cloneHelper = $this->createMock(CloneHelper::class);
         $cloneHelper->expects($this->once())->method('deepCloneAndSave')->with($seo)->willReturn($clonedSeo);
