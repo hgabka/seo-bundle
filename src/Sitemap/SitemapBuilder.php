@@ -10,7 +10,7 @@ use XMLWriter;
  * Builds the XML of the sitemap from the providers. Everything is one file while it fits into one, above that
  * the main file becomes an index of files per provider.
  */
-class SitemapBuilder
+readonly class SitemapBuilder
 {
     private const string NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
@@ -19,9 +19,9 @@ class SitemapBuilder
      * @param int                                $limit     most entries of one file (the protocol allows 50000)
      */
     public function __construct(
-        private readonly iterable $providers,
-        private readonly string $defaultLocale,
-        private readonly int $limit = 50000,
+        private iterable $providers,
+        private string $defaultLocale,
+        private int $limit = 50000,
     ) {
     }
 
