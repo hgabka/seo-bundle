@@ -3,6 +3,7 @@
 namespace Hgabka\SeoBundle\Admin;
 
 use Hgabka\SeoBundle\Entity\Robots;
+use LogicException;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -43,6 +44,9 @@ class RobotsAdmin extends AbstractAdmin
         return array_intersect_key($list, ['list' => null]);
     }
 
+    /**
+     * @throws LogicException
+     */
     protected function configureFormFields(FormMapper $form): void
     {
         $form

@@ -2,12 +2,14 @@
 
 namespace Hgabka\SeoBundle\Sitemap;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\NodeBundle\Entity\AbstractFolderPage;
 use Hgabka\NodeBundle\Entity\NodeTranslation;
 use Hgabka\NodeBundle\Entity\Pages\LinkPage;
 use Hgabka\NodeBundle\Helper\NodeManager;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionMap;
+use InvalidArgumentException;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
@@ -27,6 +29,10 @@ final readonly class CmsSitemapProvider implements SitemapProviderInterface
         return 'pages';
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws Exception
+     */
     public function getUrls(): iterable
     {
         $translations = $this->em->getRepository(NodeTranslation::class)->getOnlineNodeTranslationsQueryBuilder()->getQuery()->getResult();

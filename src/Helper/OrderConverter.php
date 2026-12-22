@@ -5,7 +5,7 @@ namespace Hgabka\SeoBundle\Helper;
 /**
  * Class OrderConverter.
  */
-class OrderConverter
+readonly class OrderConverter
 {
     /**
      * Converts an Order object to an Array.

@@ -2,6 +2,7 @@
 
 namespace Hgabka\SeoBundle\Controller;
 
+use Doctrine\ORM\NonUniqueResultException;
 use Hgabka\SeoBundle\Entity\Seo;
 
 /**
@@ -9,6 +10,9 @@ use Hgabka\SeoBundle\Entity\Seo;
  */
 class SeoAdminController extends AbstractSingletonAdminController
 {
+    /**
+     * @throws NonUniqueResultException
+     */
     protected function findSubject(): ?object
     {
         return $this->doctrine->getRepository(Seo::class)->findGeneral();

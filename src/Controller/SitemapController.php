@@ -3,6 +3,8 @@
 namespace Hgabka\SeoBundle\Controller;
 
 use Hgabka\SeoBundle\Sitemap\SitemapBuilder;
+use InvalidArgumentException;
+use LogicException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
@@ -17,6 +19,10 @@ final readonly class SitemapController
     ) {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     */
     public function index(Request $request): Response
     {
         return $this->respond($request, $this->builder->build(
@@ -25,6 +31,11 @@ final readonly class SitemapController
         ));
     }
 
+    /**
+     * @throws NotFoundHttpException
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     */
     public function part(Request $request, string $name, int $page): Response
     {
         $xml = $this->builder->buildPart($request->getSchemeAndHttpHost(), $name, $page);
@@ -37,6 +48,8 @@ final readonly class SitemapController
 
     /**
      * The same for everybody: cacheable, validated by ETag, never part of a session.
+     *
+     * @throws InvalidArgumentException
      */
     private function respond(Request $request, string $xml): Response
     {

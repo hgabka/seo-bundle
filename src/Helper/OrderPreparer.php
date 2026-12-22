@@ -7,7 +7,7 @@ namespace Hgabka\SeoBundle\Helper;
  *
  * Class OrderPreparer
  */
-class OrderPreparer
+readonly class OrderPreparer
 {
     /**
      * Fully prepares an order for conversion.

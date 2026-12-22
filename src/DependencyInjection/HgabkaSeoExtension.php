@@ -2,11 +2,13 @@
 
 namespace Hgabka\SeoBundle\DependencyInjection;
 
+use Exception;
 use Hgabka\SeoBundle\Sitemap\CmsSitemapProvider;
 use Hgabka\SeoBundle\Sitemap\SitemapProviderInterface;
 use RuntimeException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Exception\BadMethodCallException;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader;
@@ -21,6 +23,8 @@ class HgabkaSeoExtension extends Extension implements PrependExtensionInterface
 {
     /**
      * {@inheritdoc}
+     *
+     * @throws Exception
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -43,7 +47,8 @@ class HgabkaSeoExtension extends Extension implements PrependExtensionInterface
     }
 
     /**
-     * @throws RuntimeException when the bundled imagine filter configuration cannot be read
+     * @throws RuntimeException       when the bundled imagine filter configuration cannot be read
+     * @throws BadMethodCallException
      */
     public function prepend(ContainerBuilder $container): void
     {

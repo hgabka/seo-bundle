@@ -3,6 +3,7 @@
 namespace Hgabka\SeoBundle\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
@@ -41,6 +42,9 @@ class SeoRepository extends ServiceEntityRepository
         return $seo;
     }
 
+    /**
+     * @throws NonUniqueResultException
+     */
     public function findGeneral(): mixed
     {
         return

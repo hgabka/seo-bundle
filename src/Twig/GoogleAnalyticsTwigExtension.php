@@ -6,7 +6,9 @@ use Hgabka\SeoBundle\Helper\Order;
 use Hgabka\SeoBundle\Helper\OrderConverter;
 use Hgabka\SeoBundle\Helper\OrderPreparer;
 use Twig\Environment;
+use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -70,6 +72,8 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
      * @param null|array<string, mixed> $options Example: {account_id: 'UA-XXXXX-Y'}
      *
      * @throws RuntimeError when the Google Analytics ID is nowhere to be found
+     * @throws LoaderError
+     * @throws SyntaxError
      *
      * @return string the HTML rendered
      */
@@ -96,6 +100,10 @@ class GoogleAnalyticsTwigExtension extends AbstractExtension
     }
 
     /**
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
+     *
      * @return string the HTML rendered
      */
     public function renderECommerceTracking(Environment $environment, Order $order): string

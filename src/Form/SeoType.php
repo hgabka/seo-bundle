@@ -5,10 +5,12 @@ namespace Hgabka\SeoBundle\Form;
 use Hgabka\SeoBundle\Entity\Seo;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
+use Symfony\Component\Form\Exception\InvalidArgumentException;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class SeoType extends AbstractType
@@ -20,6 +22,9 @@ class SeoType extends AbstractType
     public const string ROBOTS_NOTRANSLATE = 'notranslate';
     public const string ROBOTS_NOIMAGEINDEX = 'noimageindex';
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('id', HiddenType::class)
@@ -79,6 +84,9 @@ class SeoType extends AbstractType
         return 'seo';
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

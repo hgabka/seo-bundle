@@ -6,6 +6,7 @@ use Hgabka\MediaBundle\Form\Type\MediaType;
 use Hgabka\NodeBundle\Form\Type\URLChooserType;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\SeoBundle\Form\SeoType;
+use LogicException;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Symfony\Component\Form\CallbackTransformer;
@@ -47,6 +48,9 @@ class SeoAdmin extends AbstractAdmin
         return array_intersect_key(parent::configureActionButtons($buttonList, $action, $object), ['list' => null]);
     }
 
+    /**
+     * @throws LogicException
+     */
     protected function configureFormFields(FormMapper $form): void
     {
         $form
