@@ -4,6 +4,7 @@ namespace Hgabka\SeoBundle\Admin\Menu;
 
 use Hgabka\SeoBundle\Admin\RobotsAdmin;
 use Hgabka\SeoBundle\Admin\SeoAdmin;
+use InvalidArgumentException;
 use Sonata\AdminBundle\Event\ConfigureMenuEvent;
 
 readonly class AdminMenuListener
@@ -15,6 +16,9 @@ readonly class AdminMenuListener
     {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function addMenuItems(ConfigureMenuEvent $event): void
     {
         $menu = $event->getMenu();

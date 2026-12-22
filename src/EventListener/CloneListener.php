@@ -2,7 +2,10 @@
 
 namespace Hgabka\SeoBundle\EventListener;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
@@ -20,6 +23,11 @@ readonly class CloneListener
     {
     }
 
+    /**
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     * @throws UniqueConstraintViolationException
+     */
     public function postDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {
         $originalEntity = $event->getEntity();

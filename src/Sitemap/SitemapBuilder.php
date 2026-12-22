@@ -30,6 +30,8 @@ readonly class SitemapBuilder
      *
      * @param string                        $host    e.g. "https://example.com"
      * @param callable(string, int): string $partUrl the address of a part from the name of the provider and the page
+     *
+     * @throws LogicException
      */
     public function build(string $host, callable $partUrl): string
     {
@@ -52,6 +54,8 @@ readonly class SitemapBuilder
 
     /**
      * A file of one provider, or null if there is no such file.
+     *
+     * @throws LogicException
      */
     public function buildPart(string $host, string $name, int $page): ?string
     {

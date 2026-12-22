@@ -6,15 +6,24 @@ use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Robots;
 use Hgabka\SeoBundle\Form\RobotsType;
 use Hgabka\UtilsBundle\FlashMessages\FlashTypes;
+use InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Exception\LogicException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SettingsController extends AbstractController
 {
+    /**
+     * @throws AccessDeniedException
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws \LogicException
+     */
     #[Route(
         '/',
         name: 'HgabkaSeoBundle_settings_robots'

@@ -4,6 +4,7 @@ namespace Hgabka\SeoBundle\Controller;
 
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Entity\Robots;
+use InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,6 +12,9 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class RobotsController extends AbstractController
 {
+    /**
+     * @throws InvalidArgumentException
+     */
     #[Route(
         '/robots.txt',
         name: 'HgabkaSeoBundle_robots',

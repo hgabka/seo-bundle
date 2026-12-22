@@ -3,10 +3,14 @@
 namespace Hgabka\SeoBundle\Controller;
 
 use Doctrine\Persistence\ManagerRegistry;
+use Exception;
+use InvalidArgumentException;
 use RuntimeException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Sonata\AdminBundle\Exception\LockException;
 use Sonata\AdminBundle\Exception\ModelManagerException;
+use Sonata\AdminBundle\Exception\ModelManagerThrowable;
+use Symfony\Component\Form\Exception\LogicException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
@@ -44,6 +48,15 @@ abstract class AbstractSingletonAdminController extends CRUDController
         return $this;
     }
 
+    /**
+     * @throws Exception
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws ModelManagerThrowable
+     * @throws RuntimeException
+     * @throws \LogicException
+     * @throws \Symfony\Component\Form\Exception\RuntimeException
+     */
     public function createAction(Request $request): Response
     {
         // the key used to look up the template

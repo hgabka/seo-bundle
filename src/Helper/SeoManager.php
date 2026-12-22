@@ -3,10 +3,16 @@
 namespace Hgabka\SeoBundle\Helper;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\NonUniqueResultException;
 use Hgabka\NodeBundle\Entity\AbstractPage;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
+use Symfony\Component\PropertyAccess\Exception\AccessException;
+use Symfony\Component\PropertyAccess\Exception\InvalidArgumentException;
+use Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 use function array_key_exists;
@@ -54,6 +60,12 @@ class SeoManager
         $this->projectDir = $projectDir;
     }
 
+    /**
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws UnexpectedTypeException
+     * @throws NonUniqueResultException
+     */
     public function getSeoFor(EntityInterface $entity): Seo
     {
         $key = md5($entity::class . $entity->getId());
@@ -77,6 +89,11 @@ class SeoManager
      *
      * @param AbstractPage $entity the entity for which you want the page title
      *
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws NonUniqueResultException
+     * @throws UnexpectedTypeException
+     *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
     public function getTitleFor(AbstractPage $entity): string
@@ -93,6 +110,11 @@ class SeoManager
     /**
      * The first value that is not null or empty will be returned.
      *
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws NonUniqueResultException
+     * @throws UnexpectedTypeException
+     *
      * @return string The page title. Will look in the SEO meta first, then the NodeTranslation, then the page.
      */
     public function getTitle(): string
@@ -106,6 +128,11 @@ class SeoManager
 
     /**
      * @param null|string $default if given we'll return this text if no SEO title was found
+     *
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws NonUniqueResultException
+     * @throws UnexpectedTypeException
      */
     public function getTitleForPageOrDefault(?AbstractPage $entity = null, ?string $default = null): ?string
     {
@@ -124,6 +151,9 @@ class SeoManager
         return $this->getPreferredValue($arr);
     }
 
+    /**
+     * @throws NonUniqueResultException
+     */
     public function getGeneralSeo(): ?Seo
     {
         return $this->manager->getRepository(Seo::class)->findGeneral();
@@ -150,6 +180,9 @@ class SeoManager
     }
 
     /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return null|array{width: int, height: int}
      */
     public function getImageDimensions(string $src): ?array
@@ -189,6 +222,11 @@ class SeoManager
         return '';
     }
 
+    /**
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws UnexpectedTypeException
+     */
     protected function mergeSeo(Seo $seo1, Seo $seo2): Seo
     {
         $properties = $this->manager->getClassMetadata(Seo::class)->getFieldNames();
@@ -225,6 +263,12 @@ class SeoManager
         return $seo1;
     }
 
+    /**
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws NonUniqueResultException
+     * @throws UnexpectedTypeException
+     */
     private function getSeoTitle(?AbstractPage $entity = null): ?string
     {
         $seo = $entity ? $this->getSeoFor($entity) : $this->getGeneralSeo();
