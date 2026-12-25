@@ -1,0 +1,9 @@
+{% if canonical %}
+    <link rel="canonical" href="{{ canonical }}">
+{% endif %}
+{% for language, url in alternates %}
+    <link rel="alternate" hreflang="{{ language }}" href="{{ url }}">
+{% endfor %}
+{% if xDefault %}
+    <link rel="alternate" hreflang="x-default" href="{{ xDefault }}">
+{% endif %}
