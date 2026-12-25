@@ -89,6 +89,18 @@ További függvények: `get_seo_for(page)` (a nyers `Seo` objektum), `get_absolu
 
 A kimenet a `Resources/views/SeoTwigExtension/metadata.html.twig` sablonnal módosítható (felülírható a projekt `templates/bundles/HgabkaSeoBundle/` mappájában).
 
+### Canonical és hreflang
+
+```twig
+{{ render_seo_links() }}   {# a <head>-ben #}
+```
+
+- `canonical`: a kért cím, query string nélkül.
+- `hreflang`: az aktuális oldal minden nyelven, amelyen létezik (legalább két nyelv esetén), plusz `x-default` az alapnyelvre. CMS oldalnál a node fordítása számít (csak publikált), más útvonalnál ugyanaz az útvonal az adott `_locale`-lal; ha az útvonal címében nincs nyelv, nem kerül be.
+- Hibaoldal és előnézet nem kap semmit.
+
+A nyers adatot a `get_seo_links()` adja (`canonical`, `alternates`, `xDefault`), a sablon a `SeoTwigExtension/links.html.twig`. Ha egy oldal `extra_metadata` mezőjében kézzel írt canonical van, az megduplázódik: onnan ki kell venni.
+
 ### Google Analytics
 
 A `google_analytics_initialize` és `google_analytics_track_order` Twig függvények a `analytics.js`-re (jQuery-függő; a bundle `Resources/public/js/analytics.js`) támaszkodnak.
@@ -180,3 +192,8 @@ MIT, lásd: [LICENSE](LICENSE).
 
 - Javítás: a `DiscardDraftListener` egyszerűsítve (felesleges null- és instanceof-vizsgálat kikerült, PHPStan 7-es szint).
 - Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+
+## 8.13.0
+
+- Új: `render_seo_links()` és `get_seo_links()`: canonical és hreflang tagek. Bekötés nélkül semmi nem változik; aki saját canonical megoldást használ, a kettő közül csak az egyiket hívja.
+- A sitemap `hreflang` értékeiben az aláhúzásos nyelvkód kötőjelesen jelenik meg (`en_GB` → `en-GB`).

@@ -139,7 +139,7 @@ readonly class SitemapBuilder
                 foreach ($alternates as $language => $alternate) {
                     $xml->startElement('xhtml:link');
                     $xml->writeAttribute('rel', 'alternate');
-                    $xml->writeAttribute('hreflang', (string) $language);
+                    $xml->writeAttribute('hreflang', str_replace('_', '-', (string) $language));
                     $xml->writeAttribute('href', $this->absolute($host, $alternate));
                     $xml->endElement();
                 }

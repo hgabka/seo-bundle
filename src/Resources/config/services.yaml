@@ -19,6 +19,11 @@ services:
         tags:
             - { name: twig.extension }
 
+    Hgabka\SeoBundle\Twig\SeoLinksTwigExtension:
+        autowire: true
+        tags:
+            - { name: twig.extension }
+
     hgabka_seo.google_analytics.order_preparer:
         class: Hgabka\SeoBundle\Helper\OrderPreparer
 
