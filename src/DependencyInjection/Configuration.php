@@ -18,11 +18,24 @@ readonly class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('hgabka_seo');
-        $treeBuilder->getRootNode();
-
-        // Here you should define the parameters that are allowed to
-        // configure your bundle. See the documentation linked above for
-        // more information on that topic.
+        $treeBuilder->getRootNode()
+            ->children()
+                ->arrayNode('json_ld')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('organization')
+                            ->info('The organization of render_json_ld()')
+                            ->addDefaultsIfNotSet()
+                            ->children()
+                                ->scalarNode('name')->info('null: the websitetitle parameter')->defaultNull()->end()
+                                ->scalarNode('logo')->info('URL or path of the logo')->defaultNull()->end()
+                                ->arrayNode('same_as')->info('Profiles of the organization elsewhere')->scalarPrototype()->end()->end()
+                            ->end()
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+        ;
 
         return $treeBuilder;
     }

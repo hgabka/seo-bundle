@@ -24,6 +24,17 @@ services:
         tags:
             - { name: twig.extension }
 
+    Hgabka\SeoBundle\JsonLd\JsonLdBuilder:
+        autowire: true
+        arguments:
+            $websiteTitle: '%websitetitle%'
+            $organization: '%hgabka_seo.json_ld.organization%'
+
+    Hgabka\SeoBundle\Twig\JsonLdTwigExtension:
+        autowire: true
+        tags:
+            - { name: twig.extension }
+
     hgabka_seo.google_analytics.order_preparer:
         class: Hgabka\SeoBundle\Helper\OrderPreparer
 

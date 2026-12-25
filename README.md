@@ -101,6 +101,25 @@ A kimenet a `Resources/views/SeoTwigExtension/metadata.html.twig` sablonnal mód
 
 A nyers adatot a `get_seo_links()` adja (`canonical`, `alternates`, `xDefault`), a sablon a `SeoTwigExtension/links.html.twig`. Ha egy oldal `extra_metadata` mezőjében kézzel írt canonical van, az megduplázódik: onnan ki kell venni.
 
+### JSON-LD
+
+```twig
+{{ render_json_ld(page is defined ? page : null) }}   {# a <head>-ben #}
+```
+
+`Organization` és `WebSite` minden oldalon, CMS oldalnál `BreadcrumbList` a node fából (mappák és nem publikált oldalak nélkül), `Article` a `JsonLd\ArticlePageInterface`-t megvalósító oldalakon. Hibaoldal és előnézet nem kap semmit.
+
+```yaml
+hgabka_seo:
+    json_ld:
+        organization:
+            name: null              # alapból a websitetitle paraméter
+            logo: /images/logo.png
+            same_as: ['https://www.linkedin.com/company/...']
+```
+
+Saját elemet vagy módosítást a `JsonLd\JsonLdEvent` figyelője adhat hozzá (`$event->graph['product'] = [...]`).
+
 ### Google Analytics
 
 A `google_analytics_initialize` és `google_analytics_track_order` Twig függvények a `analytics.js`-re (jQuery-függő; a bundle `Resources/public/js/analytics.js`) támaszkodnak.
@@ -197,3 +216,7 @@ MIT, lásd: [LICENSE](LICENSE).
 
 - Új: `render_seo_links()` és `get_seo_links()`: canonical és hreflang tagek. Bekötés nélkül semmi nem változik; aki saját canonical megoldást használ, a kettő közül csak az egyiket hívja.
 - A sitemap `hreflang` értékeiben az aláhúzásos nyelvkód kötőjelesen jelenik meg (`en_GB` → `en-GB`).
+
+## 8.14.0
+
+- Új: `render_json_ld()`: Organization, WebSite, BreadcrumbList és Article JSON-LD, `JsonLdEvent`-tel bővíthető. Bekötés nélkül semmi nem változik.
