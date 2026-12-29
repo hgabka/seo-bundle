@@ -12,18 +12,11 @@ use Twig\Environment;
 use Twig\Error\RuntimeError;
 use Twig\Loader\FilesystemLoader;
 
+/**
+ * @coversNothing
+ */
 class GoogleAnalyticsTwigExtensionTest extends TestCase
 {
-    private function twig(bool $debug = false): Environment
-    {
-        $loader = new FilesystemLoader();
-        $loader->addPath(__DIR__ . '/../../src/Resources/views', 'HgabkaSeo');
-        $twig = new Environment($loader);
-        $twig->addGlobal('app', ['debug' => $debug]);
-
-        return $twig;
-    }
-
     public function testFunctionsAreRegistered(): void
     {
         $names = array_map(static fn ($f) => $f->getName(), new GoogleAnalyticsTwigExtension()->getFunctions());
@@ -94,5 +87,15 @@ class GoogleAnalyticsTwigExtensionTest extends TestCase
         $this->assertStringContainsString("'T1'", $html);
         $this->assertStringContainsString("'Shop'", $html);
         $this->assertSame(1, substr_count($html, '_addItem'), 'items with the same SKU are merged');
+    }
+
+    private function twig(bool $debug = false): Environment
+    {
+        $loader = new FilesystemLoader();
+        $loader->addPath(__DIR__ . '/../../src/Resources/views', 'HgabkaSeo');
+        $twig = new Environment($loader);
+        $twig->addGlobal('app', ['debug' => $debug]);
+
+        return $twig;
     }
 }

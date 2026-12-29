@@ -8,13 +8,11 @@ use Hgabka\SeoBundle\Helper\OrderItem;
 use Hgabka\SeoBundle\Helper\OrderPreparer;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class OrderTest extends TestCase
 {
-    private function item(string $sku, float $price, float $quantity, float $taxes): OrderItem
-    {
-        return new OrderItem()->setSKU($sku)->setName('Item ' . $sku)->setCategoryOrVariation('Cat')->setUnitPrice($price)->setQuantity($quantity)->setTaxes($taxes);
-    }
-
     public function testItemValueIsUnitPriceTimesQuantity(): void
     {
         $this->assertSame(270.0, $this->item('A', 13.5, 20, 56.7)->getValue());
@@ -105,5 +103,10 @@ class OrderTest extends TestCase
             ],
             new OrderConverter()->convert($order)
         );
+    }
+
+    private function item(string $sku, float $price, float $quantity, float $taxes): OrderItem
+    {
+        return new OrderItem()->setSKU($sku)->setName('Item ' . $sku)->setCategoryOrVariation('Cat')->setUnitPrice($price)->setQuantity($quantity)->setTaxes($taxes);
     }
 }

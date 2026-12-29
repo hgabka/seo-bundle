@@ -11,16 +11,11 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
+/**
+ * @coversNothing
+ */
 class SeoTwigExtensionTest extends TestCase
 {
-    private function twig(): Environment
-    {
-        return new Environment(new ArrayLoader([
-            'meta' => '{{ seo.metaTitle }}|{{ entity.title|default("-") }}|{{ currentNode|default("no-node") }}',
-            'general' => '{{ seo is empty ? "none" : seo.metaTitle }}',
-        ]));
-    }
-
     public function testRegisteredFunctions(): void
     {
         $extension = new SeoTwigExtension($this->createStub(EntityManager::class), $this->createStub(SeoManager::class));
@@ -69,5 +64,13 @@ class SeoTwigExtensionTest extends TestCase
         $this->assertSame('TD', $extension->getTitleForPageOrDefault($page, 'D'));
         $this->assertSame('https://h/a', $extension->getAbsoluteUrl('/a', 'https://h'));
         $this->assertSame(['width' => 1, 'height' => 2], $extension->getImageDimensions('/img.png'));
+    }
+
+    private function twig(): Environment
+    {
+        return new Environment(new ArrayLoader([
+            'meta' => '{{ seo.metaTitle }}|{{ entity.title|default("-") }}|{{ currentNode|default("no-node") }}',
+            'general' => '{{ seo is empty ? "none" : seo.metaTitle }}',
+        ]));
     }
 }
