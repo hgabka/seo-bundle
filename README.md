@@ -118,6 +118,8 @@ hgabka_seo:
             same_as: ['https://www.linkedin.com/company/...']
 ```
 
+Ha nem az aktuális kérés oldaláról van szó (headless API), a `JsonLdBuilder::buildFor()` adja ugyanezt a megadott címekkel.
+
 Saját elemet vagy módosítást a `JsonLd\JsonLdEvent` figyelője adhat hozzá (`$event->graph['product'] = [...]`).
 
 ### Google Analytics
@@ -220,3 +222,7 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.14.0
 
 - Új: `render_json_ld()`: Organization, WebSite, BreadcrumbList és Article JSON-LD, `JsonLdEvent`-tel bővíthető. Bekötés nélkül semmi nem változik.
+
+## 8.15.0
+
+- Új: `JsonLdBuilder::buildFor()`: a JSON-LD egy nem az aktuális kéréshez tartozó oldalra, megadott címekkel (a node-bundle headless API-ja használja).

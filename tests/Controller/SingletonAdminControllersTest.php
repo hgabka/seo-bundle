@@ -3,8 +3,6 @@
 namespace Hgabka\SeoBundle\Tests\Controller;
 
 use Doctrine\ORM\EntityRepository;
-use ReflectionProperty;
-use UnitEnum;
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\SeoBundle\Controller\RobotsAdminController;
 use Hgabka\SeoBundle\Controller\SeoAdminController;
@@ -13,6 +11,7 @@ use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\SeoBundle\Repository\SeoRepository;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 use RuntimeException;
 use Sonata\AdminBundle\Admin\AdminInterface;
 use Sonata\AdminBundle\Controller\CRUDController;
@@ -24,7 +23,11 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use UnitEnum;
 
+/**
+ * @coversNothing
+ */
 #[AllowMockObjectsWithoutExpectations]
 class SingletonAdminControllersTest extends TestCase
 {
@@ -41,77 +44,6 @@ class SingletonAdminControllersTest extends TestCase
         }
         self::$flashes = [];
         self::$rendered = null;
-    }
-
-    /**
-     * @param list<object> $fields
-     */
-    private function admin(?object $subjectToUpdate = null, array $fields = ['field'], bool $valid = true, bool $submitted = false): AdminInterface
-    {
-        $form = $this->createStub(FormInterface::class);
-        $form->method('all')->willReturn($fields);
-        $form->method('isSubmitted')->willReturn($submitted);
-        $form->method('isValid')->willReturn($valid);
-        $form->method('getData')->willReturnCallback(static fn (): ?object => $subjectToUpdate);
-        $form->method('createView')->willReturn(new FormView());
-
-        $registry = $this->createStub(MutableTemplateRegistryInterface::class);
-        $registry->method('getTemplate')->willReturnCallback(static fn (string $key): string => $key . '.html.twig');
-
-        $admin = $this->createStub(AdminInterface::class);
-        $admin->method('getForm')->willReturn($form);
-        $admin->method('getTemplateRegistry')->willReturn($registry);
-        $admin->method('getNormalizedIdentifier')->willReturn('1');
-        $admin->method('toString')->willReturn('the entity');
-        $admin->method('supportsPreviewMode')->willReturn(false);
-        $admin->method('update')->willReturnArgument(0);
-        $admin->method('generateUrl')->willReturnCallback(static fn (string $name): string => '/admin/' . $name);
-        $admin->method('generateObjectUrl')->willReturn('/admin/object');
-
-        return $admin;
-    }
-
-    private function wire(CRUDController $controller, AdminInterface $admin, ManagerRegistry $doctrine): void
-    {
-        $translator = $this->createStub(TranslatorInterface::class);
-        $translator->method('trans')->willReturnCallback(static fn (string $id): string => $id);
-
-        $container = new Container();
-        $container->set('translator', $translator);
-        $controller->setContainer($container);
-        new ReflectionProperty(CRUDController::class, 'admin')->setValue($controller, $admin);
-        $controller->setDoctrine($doctrine);
-        $controller->setTranslator($translator);
-    }
-
-    private function robotsController(?Robots $stored, AdminInterface $admin): RobotsAdminController
-    {
-        $repository = $this->createStub(EntityRepository::class);
-        $repository->method('findOneBy')->willReturn($stored);
-        $doctrine = $this->createStub(ManagerRegistry::class);
-        $doctrine->method('getRepository')->willReturn($repository);
-
-        $controller = new class extends RobotsAdminController {
-            use ControllerDoubles;
-        };
-        $this->wire($controller, $admin, $doctrine);
-
-        return $controller;
-    }
-
-    private function seoController(?Seo $stored, AdminInterface $admin): SeoAdminController
-    {
-        $repository = $this->createStub(SeoRepository::class);
-        $repository->method('findGeneral')->willReturn($stored);
-        $doctrine = $this->createStub(ManagerRegistry::class);
-        $doctrine->method('getRepository')->willReturn($repository);
-
-        $controller = new class extends SeoAdminController {
-            use ControllerDoubles;
-        };
-        $this->wire($controller, $admin, $doctrine);
-
-        return $controller;
     }
 
     public function testANewRobotsTxtGetsTheDefaultTextAndAnInfoMessage(): void
@@ -207,6 +139,77 @@ class SingletonAdminControllersTest extends TestCase
         $this->assertSame('/admin/create', $controller->deleteAction(new Request())->headers->get('Location'));
         $this->assertSame('sonata_admin_dashboard', $controller->listAction(new Request())->headers->get('Location'));
     }
+
+    /**
+     * @param list<object> $fields
+     */
+    private function admin(?object $subjectToUpdate = null, array $fields = ['field'], bool $valid = true, bool $submitted = false): AdminInterface
+    {
+        $form = $this->createStub(FormInterface::class);
+        $form->method('all')->willReturn($fields);
+        $form->method('isSubmitted')->willReturn($submitted);
+        $form->method('isValid')->willReturn($valid);
+        $form->method('getData')->willReturnCallback(static fn (): ?object => $subjectToUpdate);
+        $form->method('createView')->willReturn(new FormView());
+
+        $registry = $this->createStub(MutableTemplateRegistryInterface::class);
+        $registry->method('getTemplate')->willReturnCallback(static fn (string $key): string => $key . '.html.twig');
+
+        $admin = $this->createStub(AdminInterface::class);
+        $admin->method('getForm')->willReturn($form);
+        $admin->method('getTemplateRegistry')->willReturn($registry);
+        $admin->method('getNormalizedIdentifier')->willReturn('1');
+        $admin->method('toString')->willReturn('the entity');
+        $admin->method('supportsPreviewMode')->willReturn(false);
+        $admin->method('update')->willReturnArgument(0);
+        $admin->method('generateUrl')->willReturnCallback(static fn (string $name): string => '/admin/' . $name);
+        $admin->method('generateObjectUrl')->willReturn('/admin/object');
+
+        return $admin;
+    }
+
+    private function wire(CRUDController $controller, AdminInterface $admin, ManagerRegistry $doctrine): void
+    {
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(static fn (string $id): string => $id);
+
+        $container = new Container();
+        $container->set('translator', $translator);
+        $controller->setContainer($container);
+        new ReflectionProperty(CRUDController::class, 'admin')->setValue($controller, $admin);
+        $controller->setDoctrine($doctrine);
+        $controller->setTranslator($translator);
+    }
+
+    private function robotsController(?Robots $stored, AdminInterface $admin): RobotsAdminController
+    {
+        $repository = $this->createStub(EntityRepository::class);
+        $repository->method('findOneBy')->willReturn($stored);
+        $doctrine = $this->createStub(ManagerRegistry::class);
+        $doctrine->method('getRepository')->willReturn($repository);
+
+        $controller = new class extends RobotsAdminController {
+            use ControllerDoubles;
+        };
+        $this->wire($controller, $admin, $doctrine);
+
+        return $controller;
+    }
+
+    private function seoController(?Seo $stored, AdminInterface $admin): SeoAdminController
+    {
+        $repository = $this->createStub(SeoRepository::class);
+        $repository->method('findGeneral')->willReturn($stored);
+        $doctrine = $this->createStub(ManagerRegistry::class);
+        $doctrine->method('getRepository')->willReturn($repository);
+
+        $controller = new class extends SeoAdminController {
+            use ControllerDoubles;
+        };
+        $this->wire($controller, $admin, $doctrine);
+
+        return $controller;
+    }
 }
 
 /**
@@ -214,6 +217,11 @@ class SingletonAdminControllersTest extends TestCase
  */
 trait ControllerDoubles
 {
+    public function redirect(string $url, int $status = 302): RedirectResponse
+    {
+        return new RedirectResponse($url);
+    }
+
     protected function preEdit(Request $request, object $object): ?Response
     {
         return null;
@@ -249,10 +257,5 @@ trait ControllerDoubles
     protected function redirectToRoute(string $route, array $parameters = [], int $status = 302): RedirectResponse
     {
         return new RedirectResponse($route);
-    }
-
-    public function redirect(string $url, int $status = 302): RedirectResponse
-    {
-        return new RedirectResponse($url);
     }
 }

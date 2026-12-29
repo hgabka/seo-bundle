@@ -2,9 +2,9 @@
 
 namespace Hgabka\SeoBundle\Tests\Helper;
 
-use Hgabka\MediaBundle\Entity\Media;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
+use Hgabka\MediaBundle\Entity\Media;
 use Hgabka\SeoBundle\Entity\Seo;
 use Hgabka\SeoBundle\Helper\SeoManager;
 use Hgabka\SeoBundle\Repository\SeoRepository;
@@ -13,6 +13,9 @@ use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class SeoManagerTest extends TestCase
 {
     private ?Seo $general = null;
@@ -26,7 +29,7 @@ class SeoManagerTest extends TestCase
     protected function setUp(): void
     {
         $this->projectDir = sys_get_temp_dir() . '/hg_seo_' . bin2hex(random_bytes(4));
-        mkdir($this->projectDir . '/public', 0777, true);
+        mkdir($this->projectDir . '/public', 0o777, true);
     }
 
     protected function tearDown(): void
@@ -36,29 +39,6 @@ class SeoManagerTest extends TestCase
         }
         @rmdir($this->projectDir . '/public');
         @rmdir($this->projectDir);
-    }
-
-    private function manager(string $websiteTitle = 'My Site'): SeoManager
-    {
-        $repository = $this->createStub(SeoRepository::class);
-        $repository->method('findGeneral')->willReturnCallback(fn (): ?Seo => $this->general);
-        $repository->method('findOrCreateFor')->willReturnCallback(function ($entity): Seo {
-            ++$this->findCalls;
-
-            return $this->pageSeo ?? new Seo()->setRef($entity);
-        });
-
-        $metadata = $this->createStub(ClassMetadata::class);
-        $metadata->method('getFieldNames')->willReturn(['id', 'metaTitle', 'metaDescription', 'ogTitle', 'metaRobots']);
-
-        $em = $this->createStub(EntityManagerInterface::class);
-        $em->method('getRepository')->willReturn($repository);
-        $em->method('getClassMetadata')->willReturn($metadata);
-
-        $utils = $this->createStub(HgabkaUtils::class);
-        $utils->method('getSchemeAndHttpHost')->willReturn('https://example.test');
-
-        return new SeoManager($em, $utils, $websiteTitle, $this->projectDir);
     }
 
     public function testSeoOfAPageInheritsEmptyFieldsFromTheGeneralSeo(): void
@@ -156,7 +136,7 @@ class SeoManagerTest extends TestCase
 
     public function testImageDimensionsOfLocalFile(): void
     {
-        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEElEQVR4nGNgYGD4z4AGAAARAgEAf2cmSgAAAABJRU5ErkJggg==');
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEElEQVR4nGNgYGD4z4AGAAARAgEAf2cmSgAAAABJRU5ErkJggg==', true);
         file_put_contents($this->projectDir . '/public/a.png', $png);
 
         $this->assertSame(['width' => 2, 'height' => 3], $this->manager()->getImageDimensions($this->projectDir . '/public/a.png'));
@@ -164,7 +144,7 @@ class SeoManagerTest extends TestCase
 
     public function testImageDimensionsOfSameHostUrlResolveToPublicDir(): void
     {
-        file_put_contents($this->projectDir . '/public/a.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEElEQVR4nGNgYGD4z4AGAAARAgEAf2cmSgAAAABJRU5ErkJggg=='));
+        file_put_contents($this->projectDir . '/public/a.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEElEQVR4nGNgYGD4z4AGAAARAgEAf2cmSgAAAABJRU5ErkJggg==', true));
 
         $this->assertSame(['width' => 2, 'height' => 3], $this->manager()->getImageDimensions('https://example.test/a.png'));
     }
@@ -179,5 +159,28 @@ class SeoManagerTest extends TestCase
         file_put_contents($this->projectDir . '/public/a.txt', 'not an image');
 
         $this->assertNull($this->manager()->getImageDimensions($this->projectDir . '/public/a.txt'));
+    }
+
+    private function manager(string $websiteTitle = 'My Site'): SeoManager
+    {
+        $repository = $this->createStub(SeoRepository::class);
+        $repository->method('findGeneral')->willReturnCallback(fn (): ?Seo => $this->general);
+        $repository->method('findOrCreateFor')->willReturnCallback(function ($entity): Seo {
+            ++$this->findCalls;
+
+            return $this->pageSeo ?? new Seo()->setRef($entity);
+        });
+
+        $metadata = $this->createStub(ClassMetadata::class);
+        $metadata->method('getFieldNames')->willReturn(['id', 'metaTitle', 'metaDescription', 'ogTitle', 'metaRobots']);
+
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('getRepository')->willReturn($repository);
+        $em->method('getClassMetadata')->willReturn($metadata);
+
+        $utils = $this->createStub(HgabkaUtils::class);
+        $utils->method('getSchemeAndHttpHost')->willReturn('https://example.test');
+
+        return new SeoManager($em, $utils, $websiteTitle, $this->projectDir);
     }
 }

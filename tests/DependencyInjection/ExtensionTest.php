@@ -7,6 +7,9 @@ use Hgabka\SeoBundle\Helper\SeoManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+/**
+ * @coversNothing
+ */
 class ExtensionTest extends TestCase
 {
     public function testServicesAndParametersAreLoaded(): void

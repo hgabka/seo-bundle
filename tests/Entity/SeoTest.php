@@ -8,6 +8,9 @@ use Hgabka\SeoBundle\Form\SeoType;
 use Hgabka\SeoBundle\Tests\Fixtures\TestPage;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class SeoTest extends TestCase
 {
     public function testScalarFieldsRoundTripAndAreFluent(): void

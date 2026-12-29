@@ -11,28 +11,11 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\HttpFoundation\Request;
 
+/**
+ * @coversNothing
+ */
 class RobotsControllerTest extends TestCase
 {
-    private function controller(): RobotsController
-    {
-        $controller = new RobotsController();
-        $controller->setContainer(new ServiceLocator([
-            'parameter_bag' => static fn (): ParameterBag => new ParameterBag(['robots_default' => "User-agent: *\nDisallow:"]),
-        ]));
-
-        return $controller;
-    }
-
-    private function doctrine(?Robots $robots): ManagerRegistry
-    {
-        $repository = $this->createStub(ObjectRepository::class);
-        $repository->method('findOneBy')->willReturn($robots);
-        $doctrine = $this->createStub(ManagerRegistry::class);
-        $doctrine->method('getRepository')->willReturn($repository);
-
-        return $doctrine;
-    }
-
     public function testStoredRobotsTxtWins(): void
     {
         $response = $this->controller()->indexAction(Request::create('/robots.txt'), $this->doctrine(new Robots()->setRobotsTxt("User-agent: Googlebot\nDisallow: /private")));
@@ -54,5 +37,25 @@ class RobotsControllerTest extends TestCase
         $response = $this->controller()->indexAction(Request::create('/robots.txt'), $this->doctrine(new Robots()->setRobotsTxt('')));
 
         $this->assertSame("User-agent: *\nDisallow:", $response->getContent());
+    }
+
+    private function controller(): RobotsController
+    {
+        $controller = new RobotsController();
+        $controller->setContainer(new ServiceLocator([
+            'parameter_bag' => static fn (): ParameterBag => new ParameterBag(['robots_default' => "User-agent: *\nDisallow:"]),
+        ]));
+
+        return $controller;
+    }
+
+    private function doctrine(?Robots $robots): ManagerRegistry
+    {
+        $repository = $this->createStub(ObjectRepository::class);
+        $repository->method('findOneBy')->willReturn($robots);
+        $doctrine = $this->createStub(ManagerRegistry::class);
+        $doctrine->method('getRepository')->willReturn($repository);
+
+        return $doctrine;
     }
 }

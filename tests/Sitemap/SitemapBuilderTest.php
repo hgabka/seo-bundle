@@ -9,6 +9,9 @@ use Hgabka\SeoBundle\Sitemap\SitemapUrl;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class SitemapBuilderTest extends TestCase
 {
     public function testLanguagesAreLinkedAndPathsGetTheHost(): void

@@ -18,6 +18,9 @@ use Symfony\Component\Routing\RouteCollection;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
+/**
+ * @coversNothing
+ */
 class SeoLinksTwigExtensionTest extends TestCase
 {
     public function testAnAppRouteWithTheLanguageInItsPath(): void

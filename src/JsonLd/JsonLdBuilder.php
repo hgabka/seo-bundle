@@ -2,6 +2,7 @@
 
 namespace Hgabka\SeoBundle\JsonLd;
 
+use Closure;
 use DateTimeInterface;
 use Hgabka\NodeBundle\Entity\AbstractFolderPage;
 use Hgabka\NodeBundle\Entity\NodeTranslation;
@@ -42,13 +43,37 @@ class JsonLdBuilder
         }
 
         $host = $request->getSchemeAndHttpHost();
-        $home = $host . $request->getBaseUrl() . '/';
+        $translation = $this->translation($request);
+
+        return $this->buildFor(
+            $page,
+            $translation,
+            $host . $request->getBaseUrl() . '/',
+            $host,
+            $host . $request->getBaseUrl() . $request->getPathInfo(),
+            fn (NodeTranslation $step): string => $host . $this->nodeManager?->getPathByNodeTranslation($step),
+        );
+    }
+
+    /**
+     * The same graph for a page that is not the one of the current request, e.g. for a headless API.
+     *
+     * @param string                            $homeUrl   the address of the site, ending with "/"
+     * @param string                            $assetHost scheme and host of the server of the files (logo, images)
+     * @param null|string                       $pageUrl   the address of the page
+     * @param Closure(NodeTranslation): ?string $urlOf     the address of a page of the breadcrumb, null: leave it out
+     *
+     * @return array<string, mixed> the whole document, empty if there is nothing to say
+     */
+    public function buildFor(?object $page, ?NodeTranslation $translation, string $homeUrl, string $assetHost, ?string $pageUrl, Closure $urlOf): array
+    {
+        $home = $homeUrl;
         $organization = array_filter([
             '@type' => 'Organization',
             '@id' => $home . '#organization',
             'name' => $this->organization['name'] ?? $this->websiteTitle,
             'url' => $home,
-            'logo' => $this->absolute($host, $this->organization['logo']),
+            'logo' => $this->absolute($assetHost, $this->organization['logo']),
             'sameAs' => $this->organization['same_as'],
         ]);
         $graph = [
@@ -62,14 +87,13 @@ class JsonLdBuilder
             ],
         ];
 
-        $translation = $this->translation($request);
-        $breadcrumb = null === $translation ? [] : $this->breadcrumb($translation, $host);
+        $breadcrumb = null === $translation ? [] : $this->breadcrumb($translation, $urlOf);
         if (count($breadcrumb) > 1) {
             $graph['breadcrumb'] = ['@type' => 'BreadcrumbList', 'itemListElement' => $breadcrumb];
         }
 
         if ($page instanceof ArticlePageInterface) {
-            $graph['article'] = $this->article($page, $translation, $request, $organization['@id']);
+            $graph['article'] = $this->article($page, $translation, $assetHost, $pageUrl, $organization['@id']);
         }
 
         $event = new JsonLdEvent($graph, $page);
@@ -88,9 +112,11 @@ class JsonLdBuilder
     /**
      * The published pages from the root of the tree to the current one (folders have no address).
      *
+     * @param Closure(NodeTranslation): ?string $urlOf
+     *
      * @return list<array<string, mixed>>
      */
-    private function breadcrumb(NodeTranslation $current, string $host): array
+    private function breadcrumb(NodeTranslation $current, Closure $urlOf): array
     {
         $node = $current->getNode();
         if (null === $this->nodeManager || null === $node) {
@@ -105,7 +131,8 @@ class JsonLdBuilder
             }
 
             $translation = $step === $node ? $current : $this->nodeManager->getNodeTranslationByNodeId((int) $step->getId(), (string) $current->getLang());
-            if (null === $translation) {
+            $url = null === $translation ? null : $urlOf($translation);
+            if (null === $url) {
                 continue;
             }
 
@@ -113,7 +140,7 @@ class JsonLdBuilder
                 '@type' => 'ListItem',
                 'position' => count($items) + 1,
                 'name' => (string) $translation->getTitle(),
-                'item' => $host . $this->nodeManager->getPathByNodeTranslation($translation),
+                'item' => $url,
             ];
         }
 
@@ -123,7 +150,7 @@ class JsonLdBuilder
     /**
      * @return array<string, mixed>
      */
-    private function article(ArticlePageInterface $page, ?NodeTranslation $translation, Request $request, string $publisher): array
+    private function article(ArticlePageInterface $page, ?NodeTranslation $translation, string $assetHost, ?string $pageUrl, string $publisher): array
     {
         $seo = $page instanceof EntityInterface ? $this->seoManager->getSeoFor($page) : null;
         $headline = $seo?->getMetaTitle() ?: $translation?->getTitle();
@@ -134,12 +161,12 @@ class JsonLdBuilder
             '@type' => 'Article',
             'headline' => $headline,
             'description' => $seo?->getMetaDescription(),
-            'image' => $this->absolute($request->getSchemeAndHttpHost(), $image),
+            'image' => $this->absolute($assetHost, $image),
             'datePublished' => $page->getArticlePublishedAt()?->format(DateTimeInterface::ATOM),
             'dateModified' => $translation?->getUpdated()?->format(DateTimeInterface::ATOM),
             'author' => null === $author ? ['@id' => $publisher] : ['@type' => 'Person', 'name' => $author],
             'publisher' => ['@id' => $publisher],
-            'mainEntityOfPage' => $request->getSchemeAndHttpHost() . $request->getBaseUrl() . $request->getPathInfo(),
+            'mainEntityOfPage' => $pageUrl,
         ]);
     }
 

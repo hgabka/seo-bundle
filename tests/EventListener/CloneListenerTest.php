@@ -11,6 +11,9 @@ use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 use Hgabka\UtilsBundle\Helper\CloneHelper;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class CloneListenerTest extends TestCase
 {
     public function testTheSeoOfAClonedPageIsClonedAndPointsAtTheCopy(): void
