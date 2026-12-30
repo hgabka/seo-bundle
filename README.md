@@ -22,7 +22,7 @@ HgabkaSeoBundle_robots:
     type: attribute
 ```
 
-Követelmények: PHP ^8.2, Symfony 7/8. Függőségek: `hgabka/utils-bundle`, `hgabka/media-bundle` (OG/Twitter kép), Sonata Admin, LiipImagine (a bundle `prepend`-del hozzáadja a saját szűrőit: `Resources/config/imagine_filters.yaml`). Táblák: `hg_seo_seo`, `hg_seo_robots`.
+Követelmények: PHP ^8.4, Symfony 7/8. Függőségek: `hgabka/utils-bundle`, `hgabka/media-bundle` (OG/Twitter kép), Sonata Admin, LiipImagine (a bundle `prepend`-del hozzáadja a saját szűrőit: `Resources/config/imagine_filters.yaml`). Táblák: `hg_seo_seo`, `hg_seo_robots`.
 
 ### Repók
 
@@ -155,10 +155,6 @@ composer install
 vendor/bin/phpunit
 ```
 
-## Licenc
-
-MIT, lásd: [LICENSE](LICENSE).
-
 ## 8.1.0: PHP 8.4 és típusos property-k
 
 - Minimum PHP 8.4.
@@ -226,3 +222,7 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.15.0
 
 - Új: `JsonLdBuilder::buildFor()`: a JSON-LD egy nem az aktuális kéréshez tartozó oldalra, megadott címekkel (a node-bundle headless API-ja használja).
+
+## Licenc
+
+MIT, lásd: [LICENSE](LICENSE).
