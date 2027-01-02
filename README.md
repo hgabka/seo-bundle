@@ -155,40 +155,31 @@ composer install
 vendor/bin/phpunit
 ```
 
-## 8.1.0: PHP 8.4 és típusos property-k
+## 8.15.0
 
-- Minimum PHP 8.4.
-- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
-- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
+- Új: `JsonLdBuilder::buildFor()`: a JSON-LD egy nem az aktuális kéréshez tartozó oldalra, megadott címekkel (a node-bundle headless API-ja használja).
 
-## 8.2.0: natív típusok a visszatérési értékeken, paramétereken, property-ken
+## 8.14.0
 
-- Újabb natív visszatérési típusok (a kódból, PHPStan-nal levezetve), paramétertípusok (a nem felülírt metódusokon) és property-típusok.
-- BC: ha egy osztály felülír egy ilyen metódust vagy property-t, a deklarációnak kompatibilisnek kell lennie (a property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.6.
+- Új: `render_json_ld()`: Organization, WebSite, BreadcrumbList és Article JSON-LD, `JsonLdEvent`-tel bővíthető. Bekötés nélkül semmi nem változik.
 
-## 8.3.0: típusos osztálykonstansok és további típusok
+## 8.13.0
 
-- Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
-- További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
-- BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
+- Új: `render_seo_links()` és `get_seo_links()`: canonical és hreflang tagek. Bekötés nélkül semmi nem változik; aki saját canonical megoldást használ, a kettő közül csak az egyiket hívja.
+- A sitemap `hreflang` értékeiben az aláhúzásos nyelvkód kötőjelesen jelenik meg (`en_GB` → `en-GB`).
 
-## 8.4.0: további típusok, hibajavítások
+## 8.12.1
 
-- Docblock-javítások.
-- BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.9.
+- Javítás: a `DiscardDraftListener` egyszerűsítve (felesleges null- és instanceof-vizsgálat kikerült, PHPStan 7-es szint).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
 
-## 8.4.1
+## 8.12.0
 
-- Négy osztály `readonly class` lett.
+- Új: `DiscardDraftListener`: ha a `node-bundle` (8.15-től) elvet egy piszkozatot, törli az oldal SEO adatát.
 
-## 8.9.4
+## 8.11.1
 
-- Javítás: egy SEO adattal rendelkező oldal duplikálása 500-as hibát adott (a `CloneListener` a most klónozott `Seo`-t is megkereste, a `SeoRepository::findFor()` viszont `EntityInterface`-t vár). Mostantól csak `EntityInterface` entitásokhoz keres SEO adatot.
-- Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.
-
-## 8.10.0
-
-- Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractSingletonAdminController` a duplikált admin controllerek helyett.
+- A `CmsSitemapProvider` mindig igaz `instanceof` ellenőrzése kikerült (a repository osztályát a leképezés adja).
 
 ## 8.11.0
 
@@ -197,31 +188,40 @@ vendor/bin/phpunit
 - 50 000 bejegyzés fölött a `/sitemap.xml` sitemap index lesz, forrásonként lapozott fájlokkal (`/sitemap-{név}-{oldal}.xml`).
 - HTTP cache mellett a saját entitásokat fel kell venni a `hgabka_http_cache.purge_on_change` listába.
 
-## 8.11.1
+## 8.10.0
 
-- A `CmsSitemapProvider` mindig igaz `instanceof` ellenőrzése kikerült (a repository osztályát a leképezés adja).
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes, `AbstractSingletonAdminController` a duplikált admin controllerek helyett.
 
-## 8.12.0
+## 8.9.4
 
-- Új: `DiscardDraftListener`: ha a `node-bundle` (8.15-től) elvet egy piszkozatot, törli az oldal SEO adatát.
+- Javítás: egy SEO adattal rendelkező oldal duplikálása 500-as hibát adott (a `CloneListener` a most klónozott `Seo`-t is megkereste, a `SeoRepository::findFor()` viszont `EntityInterface`-t vár). Mostantól csak `EntityInterface` entitásokhoz keres SEO adatot.
+- Minimum: `hgabka/utils-bundle` ^8.9.4, `hgabka/media-bundle` ^8.9.4.
 
-## 8.12.1
+## 8.4.1
 
-- Javítás: a `DiscardDraftListener` egyszerűsítve (felesleges null- és instanceof-vizsgálat kikerült, PHPStan 7-es szint).
-- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+- Négy osztály `readonly class` lett.
 
-## 8.13.0
+## 8.4.0: további típusok, hibajavítások
 
-- Új: `render_seo_links()` és `get_seo_links()`: canonical és hreflang tagek. Bekötés nélkül semmi nem változik; aki saját canonical megoldást használ, a kettő közül csak az egyiket hívja.
-- A sitemap `hreflang` értékeiben az aláhúzásos nyelvkód kötőjelesen jelenik meg (`en_GB` → `en-GB`).
+- Docblock-javítások.
+- BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.9.
 
-## 8.14.0
+## 8.3.0: típusos osztálykonstansok és további típusok
 
-- Új: `render_json_ld()`: Organization, WebSite, BreadcrumbList és Article JSON-LD, `JsonLdEvent`-tel bővíthető. Bekötés nélkül semmi nem változik.
+- Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
+- További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
+- BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
 
-## 8.15.0
+## 8.2.0: natív típusok a visszatérési értékeken, paramétereken, property-ken
 
-- Új: `JsonLdBuilder::buildFor()`: a JSON-LD egy nem az aktuális kéréshez tartozó oldalra, megadott címekkel (a node-bundle headless API-ja használja).
+- Újabb natív visszatérési típusok (a kódból, PHPStan-nal levezetve), paramétertípusok (a nem felülírt metódusokon) és property-típusok.
+- BC: ha egy osztály felülír egy ilyen metódust vagy property-t, a deklarációnak kompatibilisnek kell lennie (a property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.6.
+
+## 8.1.0: PHP 8.4 és típusos property-k
+
+- Minimum PHP 8.4.
+- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
+- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
 
 ## Licenc
 
